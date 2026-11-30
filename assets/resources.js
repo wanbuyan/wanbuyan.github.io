@@ -6,6 +6,13 @@
  */
 window.BLOG_RESOURCES = [
   {
+    "name": "DC-6————万不言.docx",
+    "path": "DC-6————万不言.docx",
+    "type": "document",
+    "size": 8496579,
+    "description": "DC-6 靶场实验记录，包含 WordPress 账号枚举与口令获取、Activity Monitor 命令执行、交互式 Shell、sudo 与 Nmap 提权，附21张原始截图。对应帖子可在“帖子”栏目阅读。"
+  },
+  {
     "name": "靶场与常见口令字典——万不言.zip",
     "path": "密码字典/靶场与常见口令字典——万不言.zip",
     "type": "other",

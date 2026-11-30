@@ -1,4 +1,88 @@
 window.BLOG_POST_IMAGE_SIZES = {
+  "posts/images/dc6/screenshot-01.png": [
+    1078,
+    517
+  ],
+  "posts/images/dc6/screenshot-02.png": [
+    2509,
+    201
+  ],
+  "posts/images/dc6/screenshot-03.png": [
+    1114,
+    762
+  ],
+  "posts/images/dc6/screenshot-04.png": [
+    2527,
+    448
+  ],
+  "posts/images/dc6/screenshot-05.png": [
+    1051,
+    1084
+  ],
+  "posts/images/dc6/screenshot-06.png": [
+    2548,
+    1381
+  ],
+  "posts/images/dc6/screenshot-07.png": [
+    1272,
+    736
+  ],
+  "posts/images/dc6/screenshot-08.png": [
+    2518,
+    1188
+  ],
+  "posts/images/dc6/screenshot-09.png": [
+    1636,
+    712
+  ],
+  "posts/images/dc6/screenshot-10.png": [
+    2523,
+    750
+  ],
+  "posts/images/dc6/screenshot-11.png": [
+    2527,
+    1357
+  ],
+  "posts/images/dc6/screenshot-12.png": [
+    2499,
+    1260
+  ],
+  "posts/images/dc6/screenshot-13.png": [
+    1860,
+    985
+  ],
+  "posts/images/dc6/screenshot-14.png": [
+    1168,
+    1146
+  ],
+  "posts/images/dc6/screenshot-15.png": [
+    1290,
+    706
+  ],
+  "posts/images/dc6/screenshot-16.png": [
+    1717,
+    196
+  ],
+  "posts/images/dc6/screenshot-17.png": [
+    1312,
+    330
+  ],
+  "posts/images/dc6/screenshot-18.png": [
+    1236,
+    403
+  ],
+  "posts/images/dc6/screenshot-19.png": [
+    1765,
+    237
+  ],
+  "posts/images/dc6/screenshot-20.png": [
+    1743,
+    331
+  ],
+  "posts/images/dc6/screenshot-21.png": [
+    1321,
+    556
+  ],
   "posts/images/dc5/screenshot-01.png": [
     1024,
     526
