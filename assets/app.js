@@ -68,7 +68,7 @@ const titles = { home: "首页", resources: "资料仓库", games: "自制游戏
 let previousPage;
 function closeMenu() { nav.classList.remove("is-open"); menu.setAttribute("aria-expanded", "false"); menu.setAttribute("aria-label", "展开导航"); }
 function route() {
-  const [pageName, postId] = location.hash.slice(1).split("/");
+  const { page: pageName, id: postId, section, params } = BlogPosts.parseRoute(location.hash);
   let current = pageName || "home";
   if (!Object.hasOwn(titles, current)) { current = "home"; history.replaceState(null, "", "#home"); }
   for (const page of pages) page.hidden = page.dataset.page !== current;
@@ -77,7 +77,7 @@ function route() {
     else link.removeAttribute("aria-current");
   }
   document.title = current === "home" ? "万不言的博客" : `${titles[current]} | 万不言的博客`;
-  if (current === "posts") window.renderBlogPosts(postId);
+  if (current === "posts") window.renderBlogPosts(postId, section, params);
   closeMenu();
   const routeKey = current + (current === "posts" && postId ? "/" + postId : "");
   if (previousPage && previousPage !== routeKey) { window.scrollTo({ top: 0, behavior: "instant" }); document.querySelector("#main").focus({ preventScroll: true }); }

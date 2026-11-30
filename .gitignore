@@ -37,10 +37,14 @@
 !/assets/images/snake-cover.svg
 !/assets/page-transition.css
 !/assets/page-transition.js
+!/assets/post-image-sizes.js
 !/assets/posts-core.js
 !/assets/posts-ui.js
 !/assets/quotes-xlsx.js
+!/assets/reading.css
 !/assets/resources.js
+!/assets/search-core.js
+!/assets/search-ui.js
 !/assets/style.css
 !/assets/tokens.css
 !/chess/blind.js

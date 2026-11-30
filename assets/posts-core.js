@@ -15,7 +15,7 @@
       parent.append(document.createTextNode(text.slice(last, match.index)));
       if (match[1] !== undefined) {
         const src = safeUrl(match[2], true);
-        if (src) { const img = new Image(); img.src = src; img.alt = match[1]; img.loading = "lazy"; parent.append(img); }
+        if (src) { const img = new Image(); img.src = src; img.alt = match[1]; img.loading = "lazy"; img.decoding = "async"; const size = root.BLOG_POST_IMAGE_SIZES?.[src]; if (size) { img.width = size[0]; img.height = size[1]; } parent.append(img); }
         else parent.append(document.createTextNode(match[0]));
       } else if (match[3] !== undefined) {
         const href = safeUrl(match[4]);
@@ -32,7 +32,7 @@
   function render(content, container) {
     container.replaceChildren();
     const lines = String(content ?? "").replace(/\r/g, "").split("\n");
-    let paragraph = [], list = null, quote = [], code = null;
+    let paragraph = [], list = null, quote = [], code = null, language = "";
     function flush() {
       if (paragraph.length) { const p = document.createElement("p"); inline(paragraph.join("\n"), p); container.append(p); paragraph = []; }
       if (quote.length) { const p = document.createElement("blockquote"); inline(quote.join("\n"), p); container.append(p); quote = []; }
@@ -41,8 +41,8 @@
     for (const line of lines) {
       if (line.startsWith("```")) {
         flush();
-        if (code !== null) { const pre = document.createElement("pre"), el = document.createElement("code"); el.textContent = code.join("\n"); pre.append(el); container.append(pre); code = null; }
-        else code = [];
+        if (code !== null) { const pre = document.createElement("pre"), el = document.createElement("code"); el.textContent = code.join("\n"); pre.dataset.language = language; pre.append(el); container.append(pre); code = null; }
+        else { code = []; language = line.slice(3).trim().slice(0, 30); }
         continue;
       }
       if (code !== null) { code.push(line); continue; }
@@ -59,7 +59,7 @@
       else { if (list || quote.length) flush(); paragraph.push(line); }
     }
     flush();
-    if (code !== null) { const pre = document.createElement("pre"); pre.textContent = code.join("\n"); container.append(pre); }
+    if (code !== null) { const pre = document.createElement("pre"); pre.dataset.language = language; pre.textContent = code.join("\n"); container.append(pre); }
   }
   function validDate(value) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -71,7 +71,20 @@
     return (Array.isArray(posts) ? posts : []).filter(post => {
       if (!post || typeof post.id !== "string" || !/^[a-zA-Z0-9_-]+$/.test(post.id) || ids.has(post.id) || typeof post.title !== "string" || !post.title.trim() || !validDate(post.date) || typeof post.content !== "string" || post.draft) return false;
       ids.add(post.id); return true;
-    }).map(post => ({ ...post, category: String(post.category || "未分类"), excerpt: String(post.excerpt || post.content.replace(/[#*`>]/g, "").slice(0, 100)) })).sort((a, b) => b.date.localeCompare(a.date));
+    }).map(post => ({ ...post, category: String(post.category || "未分类"), tags: normalizeTags(post.tags), excerpt: String(post.excerpt || post.content.replace(/[#*`>]/g, "").slice(0, 100)) })).sort((a, b) => b.date.localeCompare(a.date));
   }
-  root.BlogPosts = { render, normalize, safeUrl, validDate };
+  function normalizeTags(value) {
+    const items = Array.isArray(value) ? value : typeof value === "string" ? value.split(/[,，]/) : [];
+    return [...new Set(items.filter(item => typeof item === "string").map(item => item.trim().slice(0, 32)).filter(Boolean))].slice(0, 20);
+  }
+  function parseRoute(hash) {
+    const [pathname, query = ""] = String(hash || "").replace(/^#/, "").split("?");
+    const [page = "home", id, section] = pathname.split("/");
+    return { page: page || "home", id, section, params: new URLSearchParams(query) };
+  }
+  function filter(posts, { q = "", category = "", year = "", tag = "" } = {}) {
+    const terms = q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    return posts.filter(post => (!category || post.category === category) && (!year || post.date.startsWith(year + "-")) && (!tag || post.tags.includes(tag)) && terms.every(term => `${post.title} ${post.excerpt} ${post.content} ${post.tags.join(" ")}`.toLocaleLowerCase().includes(term)));
+  }
+  root.BlogPosts = { render, normalize, normalizeTags, filter, parseRoute, safeUrl, validDate };
 })(typeof window === "object" ? window : globalThis);
