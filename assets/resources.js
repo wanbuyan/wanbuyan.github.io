@@ -6,6 +6,13 @@
  */
 window.BLOG_RESOURCES = [
   {
+    "name": "DC7————万不言.docx",
+    "path": "DC7————万不言.docx",
+    "type": "document",
+    "size": 4219690,
+    "description": "DC-7 靶场实验记录，包含作者信息检索、SSH 登录、Drush 与 Drupal PHP 模块、定时任务提权，附15张原始截图。对应帖子可在“帖子”栏目阅读。"
+  },
+  {
     "name": "DC-6————万不言.docx",
     "path": "DC-6————万不言.docx",
     "type": "document",

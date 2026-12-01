@@ -1,4 +1,64 @@
 window.BLOG_POST_IMAGE_SIZES = {
+  "posts/images/dc7/screenshot-01.png": [
+    1063,
+    1138
+  ],
+  "posts/images/dc7/screenshot-02.png": [
+    2352,
+    1282
+  ],
+  "posts/images/dc7/screenshot-03.png": [
+    2238,
+    622
+  ],
+  "posts/images/dc7/screenshot-04.png": [
+    1821,
+    493
+  ],
+  "posts/images/dc7/screenshot-05.png": [
+    1465,
+    325
+  ],
+  "posts/images/dc7/screenshot-06.png": [
+    967,
+    541
+  ],
+  "posts/images/dc7/screenshot-07.png": [
+    1351,
+    1062
+  ],
+  "posts/images/dc7/screenshot-08.png": [
+    1015,
+    589
+  ],
+  "posts/images/dc7/screenshot-09.png": [
+    1732,
+    547
+  ],
+  "posts/images/dc7/screenshot-10.png": [
+    1624,
+    939
+  ],
+  "posts/images/dc7/screenshot-11.png": [
+    2337,
+    463
+  ],
+  "posts/images/dc7/screenshot-12.png": [
+    2347,
+    1330
+  ],
+  "posts/images/dc7/screenshot-13.png": [
+    1447,
+    601
+  ],
+  "posts/images/dc7/screenshot-14.png": [
+    1669,
+    504
+  ],
+  "posts/images/dc7/screenshot-15.png": [
+    2028,
+    670
+  ],
   "posts/images/dc6/screenshot-01.png": [
     1078,
     517
