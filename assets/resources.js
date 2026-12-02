@@ -6,6 +6,13 @@
  */
 window.BLOG_RESOURCES = [
   {
+    "name": "Joker靶场————万不言.docx",
+    "path": "Joker靶场————万不言.docx",
+    "type": "document",
+    "size": 3162469,
+    "description": "Joker 靶场实验记录，包含目录扫描、HTTP认证、Joomla 后台、交互式 Shell 与 LXD 提权，附21张原始截图。对应帖子可在“帖子”栏目阅读。"
+  },
+  {
     "name": "DC7————万不言.docx",
     "path": "DC7————万不言.docx",
     "type": "document",

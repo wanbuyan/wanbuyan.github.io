@@ -1,4 +1,88 @@
 window.BLOG_POST_IMAGE_SIZES = {
+  "posts/images/joker/screenshot-01.png": [
+    1087,
+    493
+  ],
+  "posts/images/joker/screenshot-02.png": [
+    993,
+    587
+  ],
+  "posts/images/joker/screenshot-03.png": [
+    1268,
+    640
+  ],
+  "posts/images/joker/screenshot-04.png": [
+    984,
+    849
+  ],
+  "posts/images/joker/screenshot-05.png": [
+    994,
+    660
+  ],
+  "posts/images/joker/screenshot-06.png": [
+    1221,
+    375
+  ],
+  "posts/images/joker/screenshot-07.png": [
+    1402,
+    724
+  ],
+  "posts/images/joker/screenshot-08.png": [
+    1578,
+    606
+  ],
+  "posts/images/joker/screenshot-09.png": [
+    1477,
+    1345
+  ],
+  "posts/images/joker/screenshot-10.png": [
+    1627,
+    739
+  ],
+  "posts/images/joker/screenshot-11.png": [
+    1265,
+    763
+  ],
+  "posts/images/joker/screenshot-12.png": [
+    1267,
+    725
+  ],
+  "posts/images/joker/screenshot-13.png": [
+    1265,
+    739
+  ],
+  "posts/images/joker/screenshot-14.png": [
+    912,
+    690
+  ],
+  "posts/images/joker/screenshot-15.png": [
+    1266,
+    726
+  ],
+  "posts/images/joker/screenshot-16.png": [
+    1219,
+    208
+  ],
+  "posts/images/joker/screenshot-17.png": [
+    1258,
+    331
+  ],
+  "posts/images/joker/screenshot-18.png": [
+    841,
+    135
+  ],
+  "posts/images/joker/screenshot-19.png": [
+    1527,
+    1026
+  ],
+  "posts/images/joker/screenshot-20.png": [
+    1680,
+    255
+  ],
+  "posts/images/joker/screenshot-21.png": [
+    1268,
+    724
+  ],
   "posts/images/dc7/screenshot-01.png": [
     1063,
     1138
