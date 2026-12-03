@@ -1,5 +1,19 @@
 window.BLOG_POSTS = [
   {
+    "id": "ctfshow-base64-nested",
+    "title": "CTFshow：Base64 多层嵌套解码——万不言",
+    "date": "2026-12-03",
+    "category": "CTF笔记",
+    "tags": [
+      "CTFshow",
+      "Base64",
+      "编码解码",
+      "Web安全"
+    ],
+    "excerpt": "Base64 多层嵌套解码记录，包含校验代码、逐层还原过程和视频讲解，附文字原件。",
+    "content": "## 题目与校验代码\n\nctf.show-web应用安全和防护\n3.Base64多层嵌套解码\n\n```javascript\nfunction(e) {\n  const correctPassword = \"SXpVRlF4TTFVelJtdFNSazB3VTJ4U1UwNXFSWGRVVlZrOWNWYzU=\";\n\n  function validatePassword(input) {\n    let encoded = btoa(input);                  //原始密码经过第一次base64编码     \n\n    encoded = btoa(encoded + 'xH7jK').slice(3);   //加后缀xH7jK后再一次base64编码，删除掉前三位\n    encoded = btoa(encoded.split('').reverse().join(''));//反转再base64编码\n    encoded = btoa('aB3' + encoded + 'qW9').substr(2);//前加aB3,再编码后加qW9，删掉前两位\n    return btoa(encoded) === correctPassword;//最后一次base64\n  }\n\n  const enteredPassword = document.getElementById('password').value;\n  const messageElement = document.getElementById('message');\n\n  if (!validatePassword(enteredPassword)) {\n    e.preventDefault();\n    messageElement.textContent = \"Login failed! Incorrect password.\";\n    messageElement.className = \"message error\";\n  }\n}\n```\n\n## 逐层还原\n\n五次编码得到以下值，反推回去\nSXpVRlF4TTFVelJtdFNSazB3VTJ4U1UwNXFSWGRVVlZrOWNWYzU=\n第一次base64解码\n\nIzUFQxM1UzRmtSRk0wU2xSU05qRXdUVVk9cVc5\n源码是encoded = btoa('aB3' + encoded + 'qW9').substr(2);//前加aB3,再编码后加qW9，删掉前两位\n所以应该加上前两位，删掉qW9，再解码，删掉aB3，得到第四次加密的字符串\n需要知道前两位是什么\n\n\n因为Base64 添加前缀或后缀后再编码，不会改变原字符串对应的内容\n可以得到前两位是由aB3加密得来的\n\n相当于\nA： XXXXXXXXXXXXXXXXXXXXXXX\n加上aB3变成\naB3XXXXXXXXXXXXXXXXXXX\n再加密（假设aB3加密后是ZXCV）\n变成B：ZXCVYYYYYYYYYYYYYYYYYYYYYYY\n后面加qW9\n变成ZXCVYYYYYYYYYYYYYYYYYYYYqW9\n删掉前两位\nCVYYYYYYYYYYYYYYYYYYYYqW9\n删掉的这两位就是A增加的前缀aB3加密而来的\n\naB3加密后是YUIz，正好前两位YU被删了，补全\n\nYUIzUFQxM1UzRmtSRk0wU2xSU05qRXdUVVk9cVc5\n\n解密\n\naB3PT13U3FkRFM0SlRSNjEwTUY=qW9\n前缀后缀都对\n那么\nPT13U3FkRFM0SlRSNjEwTUY=就是第三次加密后的结果\n解密\n==wSqdDS4JTR610MF\n反转得到第二次加密的结果\nFM016RTJ4SDdqSw==\n\n这个结果应该补齐前三位后解码一次，删掉后缀xH7jK得到第一次加密后的结果\n\n前三位无迹可寻\n只能爆破，条件有三个\n1.爆破出来的字符串后五位是xH7jK\n2.爆破出来的字符串可以进行BASE64解码\n3.爆破出来的字符串去掉后五位后是一个合格的由某字符串加密得到的BASE格式\n随便列出一个\nTTBFM016RTJ4SDdqSw==\n解码\nM0E3MzE2xH7jK\n删掉后缀\nM0E3MzE2\n解码得到密码\n3A7316\n进去后有跟关卡2一样的UA限制\n抓包更改UA为ctf-show-brower\n得到flag\n\n## 视频讲解\n\n![CTFshow Base64 多层嵌套解码讲解](资料/CTFshow-Base64-%E8%AE%B2%E8%A7%A3.mp4)\n\n[单独打开视频](资料/CTFshow-Base64-%E8%AE%B2%E8%A7%A3.mp4)\n\n## 原始资料\n\n[下载文字原件](资料/ctf.show-web%E5%BA%94%E7%94%A8%E5%AE%89%E5%85%A8%E5%92%8C%E9%98%B2%E6%8A%A4Base%E7%BC%96%E7%A0%81%E5%B5%8C%E5%A5%97%20%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E4%B8%87%E4%B8%8D%E8%A8%80.txt)"
+  },
+  {
     "id": "joker-walkthrough",
     "title": "Joker靶场——万不言",
     "date": "2026-12-02",

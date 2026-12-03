@@ -1,0 +1,84 @@
+ctf.show-web应用安全和防护
+3.Base64多层嵌套解码
+
+function(e) {
+  const correctPassword = "SXpVRlF4TTFVelJtdFNSazB3VTJ4U1UwNXFSWGRVVlZrOWNWYzU=";
+
+  function validatePassword(input) {
+    let encoded = btoa(input);                  //原始密码经过第一次base64编码     
+
+    encoded = btoa(encoded + 'xH7jK').slice(3);   //加后缀xH7jK后再一次base64编码，删除掉前三位
+    encoded = btoa(encoded.split('').reverse().join(''));//反转再base64编码
+    encoded = btoa('aB3' + encoded + 'qW9').substr(2);//前加aB3,再编码后加qW9，删掉前两位
+    return btoa(encoded) === correctPassword;//最后一次base64
+  }
+
+  const enteredPassword = document.getElementById('password').value;
+  const messageElement = document.getElementById('message');
+
+  if (!validatePassword(enteredPassword)) {
+    e.preventDefault();
+    messageElement.textContent = "Login failed! Incorrect password.";
+    messageElement.className = "message error";
+  }
+}
+
+
+五次编码得到以下值，反推回去
+SXpVRlF4TTFVelJtdFNSazB3VTJ4U1UwNXFSWGRVVlZrOWNWYzU=
+第一次base64解码
+
+IzUFQxM1UzRmtSRk0wU2xSU05qRXdUVVk9cVc5
+源码是encoded = btoa('aB3' + encoded + 'qW9').substr(2);//前加aB3,再编码后加qW9，删掉前两位
+所以应该加上前两位，删掉qW9，再解码，删掉aB3，得到第四次加密的字符串
+需要知道前两位是什么
+
+
+因为Base64 添加前缀或后缀后再编码，不会改变原字符串对应的内容
+可以得到前两位是由aB3加密得来的
+
+相当于
+A： XXXXXXXXXXXXXXXXXXXXXXX
+加上aB3变成
+aB3XXXXXXXXXXXXXXXXXXX
+再加密（假设aB3加密后是ZXCV）
+变成B：ZXCVYYYYYYYYYYYYYYYYYYYYYYY
+后面加qW9
+变成ZXCVYYYYYYYYYYYYYYYYYYYYqW9
+删掉前两位
+CVYYYYYYYYYYYYYYYYYYYYqW9
+删掉的这两位就是A增加的前缀aB3加密而来的
+
+aB3加密后是YUIz，正好前两位YU被删了，补全
+
+YUIzUFQxM1UzRmtSRk0wU2xSU05qRXdUVVk9cVc5
+
+解密
+
+aB3PT13U3FkRFM0SlRSNjEwTUY=qW9
+前缀后缀都对
+那么
+PT13U3FkRFM0SlRSNjEwTUY=就是第三次加密后的结果
+解密
+==wSqdDS4JTR610MF
+反转得到第二次加密的结果
+FM016RTJ4SDdqSw==
+
+这个结果应该补齐前三位后解码一次，删掉后缀xH7jK得到第一次加密后的结果
+
+前三位无迹可寻
+只能爆破，条件有三个
+1.爆破出来的字符串后五位是xH7jK
+2.爆破出来的字符串可以进行BASE64解码
+3.爆破出来的字符串去掉后五位后是一个合格的由某字符串加密得到的BASE格式
+随便列出一个
+TTBFM016RTJ4SDdqSw==
+解码
+M0E3MzE2xH7jK
+删掉后缀
+M0E3MzE2
+解码得到密码
+3A7316
+进去后有跟关卡2一样的UA限制
+抓包更改UA为ctf-show-brower
+得到flag

@@ -158,3 +158,5 @@ dialog::backdrop { background: #292a2680; }
   .image-dialog-footer { gap: 4px; padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .reading-tools, .post-tag, .site-search-result { scroll-behavior: auto; transition: none; } }
+
+.post-content video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #171717; border-radius: 8px; }

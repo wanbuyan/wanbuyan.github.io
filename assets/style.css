@@ -273,3 +273,5 @@ main { flex: 1; }
   .game-caption { align-items: flex-start; flex-direction: column; gap: calc(var(--space) * 2); }
   .resource-filters button { padding-inline: calc(var(--space) * 1.5); }
 }
+
+.footer-contact { overflow-wrap: anywhere; }

@@ -157,7 +157,12 @@
   zoom.addEventListener("click", () => { const on = imageStage.classList.toggle("is-zoomed"); zoom.textContent = on ? "适应窗口" : "放大"; zoom.setAttribute("aria-pressed", String(on)); });
   imageDialog.addEventListener("keydown", e => { if (e.key === "ArrowLeft" && imageIndex > 0) { e.preventDefault(); showImage(imageIndex - 1); } if (e.key === "ArrowRight" && imageIndex < imageButtons.length - 1) { e.preventDefault(); showImage(imageIndex + 1); } });
   imageDialog.addEventListener("click", e => { if (e.target === imageDialog) { const r = imageDialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) imageDialog.close(); } });
+  const pauseVideos = () => content.querySelectorAll("video").forEach(video => video.pause());
+  window.addEventListener("hashchange", () => { const route = BlogPosts.parseRoute(location.hash); if (route.page !== "posts" || route.id !== activePost?.id) pauseVideos(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pauseVideos(); });
+  window.addEventListener("pagehide", pauseVideos);
   window.renderBlogPosts = (id, section, params = new URLSearchParams()) => {
+    if (id !== activePost?.id) pauseVideos();
     by("posts-browse").hidden = Boolean(id); reader.hidden = !id;
     if (!id) {
       activePost = null;

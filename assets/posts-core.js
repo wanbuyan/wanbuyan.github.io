@@ -15,7 +15,14 @@
       parent.append(document.createTextNode(text.slice(last, match.index)));
       if (match[1] !== undefined) {
         const src = safeUrl(match[2], true);
-        if (src) { const img = new Image(); img.src = src; img.alt = match[1]; img.loading = "lazy"; img.decoding = "async"; const size = root.BLOG_POST_IMAGE_SIZES?.[src]; if (size) { img.width = size[0]; img.height = size[1]; } parent.append(img); }
+        if (src && /^资料\/(?!.*(?:\.\.|%2e|%2f|%5c))[^?#]+\.mp4$/i.test(src)) {
+          const video = document.createElement("video");
+          video.src = src; video.controls = true; video.preload = "metadata"; video.playsInline = true;
+          video.setAttribute("aria-label", match[1] || "讲解视频");
+          video.append(document.createTextNode("当前浏览器无法播放，请使用下方链接单独打开视频。"));
+          parent.append(video);
+        }
+        else if (src) { const img = new Image(); img.src = src; img.alt = match[1]; img.loading = "lazy"; img.decoding = "async"; const size = root.BLOG_POST_IMAGE_SIZES?.[src]; if (size) { img.width = size[0]; img.height = size[1]; } parent.append(img); }
         else parent.append(document.createTextNode(match[0]));
       } else if (match[3] !== undefined) {
         const href = safeUrl(match[4]);

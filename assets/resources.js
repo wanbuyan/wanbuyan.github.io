@@ -5,6 +5,20 @@
  * size 单位为字节，可以省略；type 可选 document、code、image、other，默认按后缀分类。
  */
 window.BLOG_RESOURCES = [
+{
+  "name": "ctf.show-web应用安全和防护Base编码嵌套 ————万不言.txt",
+  "path": "ctf.show-web应用安全和防护Base编码嵌套 ————万不言.txt",
+  "type": "document",
+  "size": 2761,
+  "description": "CTFshow Base64 多层嵌套解码文字笔记，含校验代码与逐层还原过程；对应帖子内附视频讲解。"
+},
+{
+  "name": "CTFshow-Base64-讲解.mp4",
+  "path": "CTFshow-Base64-讲解.mp4",
+  "type": "other",
+  "size": 17810382,
+  "description": "CTFshow Base64 多层嵌套解码补充讲解视频，可在对应帖子内播放或单独打开。"
+},
   {
     "name": "Joker靶场————万不言.docx",
     "path": "Joker靶场————万不言.docx",
