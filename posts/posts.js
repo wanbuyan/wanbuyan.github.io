@@ -1,5 +1,20 @@
 window.BLOG_POSTS = [
   {
+    "id": "girlfriend-walkthrough",
+    "title": "me and my girlfriend靶场——万不言",
+    "date": "2026-12-03",
+    "category": "靶场记录",
+    "tags": [
+      "越权访问",
+      "X-Forwarded-For",
+      "SSH",
+      "PHP",
+      "提权"
+    ],
+    "excerpt": "Me and My Girlfriend 靶场记录：来源地址限制、注册与越权访问、SSH 登录、隐藏文件与 PHP 提权，附 10 张原始截图和 Word 原件。",
+    "content": "## 主机发现\n\nnmap确认IP\n\n```sh\nnmap -sP 192.168.139.0/24\n```\n\n![主机发现，原文截图 1](posts/images/me-and-my-girlfriend/screenshot-01.png)\n\n## 端口扫描\n\n扫描端口\n\n```sh\nnmap -A -p- 192.168.139.141\n```\n\n![端口扫描，原文截图 2](posts/images/me-and-my-girlfriend/screenshot-02.png)\n\n80开放网页，22开放SSH\n\n## 来源地址限制\n\n进入192.168.139.141:80\n\n发现只允许本地访问\n\n查看源码给出提示使用x-forwarded-for\n\n![来源地址限制，原文截图 3](posts/images/me-and-my-girlfriend/screenshot-03.png)\n\n使用x-forrward-for插件改地址为127.0.0.1\n\n进入网页\n\n![来源地址限制，原文截图 4](posts/images/me-and-my-girlfriend/screenshot-04.png)\n\n## 注册账号与越权访问\n\n有登录与注册页面尝试注册新账号进入\n\n进来后发现地址栏有id，可以更改id的值切换用户\n\n![注册账号与越权访问，原文截图 5](posts/images/me-and-my-girlfriend/screenshot-05.png)\n\n更改iD找到女友alice的账号，可以使用f12查看密码\n\nalice；4lic3\n\n![注册账号与越权访问，原文截图 6](posts/images/me-and-my-girlfriend/screenshot-06.png)\n\n## SSH 登录\n\nSSH连接\n\n![SSH 登录，原文截图 7](posts/images/me-and-my-girlfriend/screenshot-07.png)\n\n进来后发现自己可以使用sudo -l\n\n有免root执行php脚本的权限\n\n可以利用这个 权限进行提权\n\n## 隐藏文件与第一个标记\n\n再看看其他的隐藏文件ls -A\n\n发现.my-secret文件夹，里面藏着flag1和.my-notes.txt\n\n![隐藏文件与第一个标记，原文截图 8](posts/images/me-and-my-girlfriend/screenshot-08.png)\n\n看看flag1,提示提权找到下一个flag\n\n![隐藏文件与第一个标记，原文截图 9](posts/images/me-and-my-girlfriend/screenshot-09.png)\n\n## PHP 提权与第二个标记\n\n利用面root执行php脚本权限进行提权\n\n```sh\nsudo php -r 'system(\"/bin/bash\");'\n```\n\n提权成功，获得flag2\n\n![PHP 提权与第二个标记，原文截图 10](posts/images/me-and-my-girlfriend/screenshot-10.png)\n\n## 原始文档\n\n[下载 me and my girlfriend靶场 Word 原件](资料/me%20and%20my%20girlfriend%E9%9D%B6%E5%9C%BA%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E4%B8%87%E4%B8%8D%E8%A8%80.docx)"
+  },
+  {
     "id": "ctfshow-base64-nested",
     "title": "CTFshow：Base64 多层嵌套解码——万不言",
     "date": "2026-12-03",

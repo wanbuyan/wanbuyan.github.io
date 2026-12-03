@@ -1,4 +1,44 @@
 window.BLOG_POST_IMAGE_SIZES = {
+  "posts/images/me-and-my-girlfriend/screenshot-01.png": [
+    1054,
+    499
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-02.png": [
+    1396,
+    672
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-03.png": [
+    2538,
+    1204
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-04.png": [
+    2551,
+    1351
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-05.png": [
+    2559,
+    1489
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-06.png": [
+    2559,
+    1354
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-07.png": [
+    1966,
+    1002
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-08.png": [
+    1099,
+    144
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-09.png": [
+    2341,
+    483
+  ],
+  "posts/images/me-and-my-girlfriend/screenshot-10.png": [
+    2515,
+    751
+  ],
   "posts/images/joker/screenshot-01.png": [
     1087,
     493

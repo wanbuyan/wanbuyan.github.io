@@ -5,6 +5,13 @@
  * size 单位为字节，可以省略；type 可选 document、code、image、other，默认按后缀分类。
  */
 window.BLOG_RESOURCES = [
+  {
+    "name": "me and my girlfriend靶场————万不言.docx",
+    "path": "me and my girlfriend靶场————万不言.docx",
+    "type": "document",
+    "size": 3458150,
+    "description": "Me and My Girlfriend 靶场实验记录，包含来源地址限制、越权访问、SSH 登录、隐藏文件及PHP提权，附10张原始截图。对应帖子可在“帖子”栏目阅读。"
+  },
 {
   "name": "ctf.show-web应用安全和防护Base编码嵌套 ————万不言.txt",
   "path": "ctf.show-web应用安全和防护Base编码嵌套 ————万不言.txt",
