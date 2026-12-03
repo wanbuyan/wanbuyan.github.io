@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'sha256-RIOHS3/fGTXYFaTTsOOBeuYS3XxUevienz/Zvk6hcxs=' 'sha256-ox19Dk7N5nTMtQh644d5eYY7zoFLyFrg4m83L6kluks=' 'sha256-D7a6BkAqpiyVKvr3eVN/PrT0Fj9xWdercThBZ/RtONg='; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'sha256-RIOHS3/fGTXYFaTTsOOBeuYS3XxUevienz/Zvk6hcxs=' 'sha256-ox19Dk7N5nTMtQh644d5eYY7zoFLyFrg4m83L6kluks=' 'sha256-D7a6BkAqpiyVKvr3eVN/PrT0Fj9xWdercThBZ/RtONg='; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none';">
   <style id="blog-frame-gate">html{background:#f8f7f3}body,dialog{display:none!important}</style>
   <script src="../assets/frame-guard.js?v=20261130-1"></script>
   <noscript><style>html::before{content:"请启用 JavaScript 后打开此页面。";display:block;padding:24px;color:#292a26;font:16px sans-serif}</style></noscript>
@@ -86,5 +86,7 @@
   </div>
   <dialog id="help-dialog" aria-labelledby="help-title"><form method="dialog"><button class="close-button secondary" aria-label="关闭说明">关闭</button></form><h2 id="help-title">操作说明</h2><ol class="help-steps"><li><strong>录制 · R</strong><p>按 R 开始录制。方向键或 WASD 移动，空格等待。移动和等待都占一步。</p></li><li><strong>回放 · R</strong><p>再按 R 回到起点。此后每行动一步，影子也按录制路线走一步，走完后停留在最后一格。</p></li><li><strong>开门</strong><p>角色或影子踩住 A / B 时，对应的门打开。集齐光点后进入出口即可通关。</p></li></ol><p class="help-note">回卷会恢复录制起点的光点状态，影子不能收集光点。撞墙、撞闭门不计步。重新录制会替换原影子；Z 撤销，U 重置关卡。</p><p class="help-note">音乐与音效在右上角分别开关。切换到其他标签页时暂停声音。关卡进度自动保存在当前浏览器。</p></dialog>
   <noscript><p class="no-script">请启用浏览器 JavaScript 后游玩。此游戏不需要安装或启动服务。</p></noscript>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3d71096053374a75a61493e55ebfed2f"}'></script>
 </body>
 </html>
