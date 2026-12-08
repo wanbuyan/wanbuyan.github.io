@@ -1,4 +1,64 @@
 window.BLOG_POST_IMAGE_SIZES = {
+  "posts/images/w1r3s/screenshot-01.png": [
+    1077,
+    519
+  ],
+  "posts/images/w1r3s/screenshot-02.png": [
+    1462,
+    1024
+  ],
+  "posts/images/w1r3s/screenshot-03.png": [
+    772,
+    793
+  ],
+  "posts/images/w1r3s/screenshot-04.png": [
+    1162,
+    1114
+  ],
+  "posts/images/w1r3s/screenshot-05.png": [
+    2559,
+    1387
+  ],
+  "posts/images/w1r3s/screenshot-06.png": [
+    2556,
+    1350
+  ],
+  "posts/images/w1r3s/screenshot-07.png": [
+    1432,
+    720
+  ],
+  "posts/images/w1r3s/screenshot-08.png": [
+    2550,
+    1579
+  ],
+  "posts/images/w1r3s/screenshot-09.png": [
+    2556,
+    1321
+  ],
+  "posts/images/w1r3s/screenshot-10.png": [
+    1479,
+    627
+  ],
+  "posts/images/w1r3s/screenshot-11.png": [
+    1467,
+    1087
+  ],
+  "posts/images/w1r3s/screenshot-12.png": [
+    1480,
+    825
+  ],
+  "posts/images/w1r3s/screenshot-13.png": [
+    1390,
+    952
+  ],
+  "posts/images/w1r3s/screenshot-14.png": [
+    1363,
+    757
+  ],
+  "posts/images/w1r3s/screenshot-15.png": [
+    1554,
+    903
+  ],
   "posts/images/me-and-my-girlfriend/screenshot-01.png": [
     1054,
     499

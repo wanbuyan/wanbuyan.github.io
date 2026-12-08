@@ -5,6 +5,13 @@
  * size 单位为字节，可以省略；type 可选 document、code、image、other，默认按后缀分类。
  */
 window.BLOG_RESOURCES = [
+{
+  "name": "w1r3s靶场————万不言.docx",
+  "path": "w1r3s靶场————万不言.docx",
+  "type": "document",
+  "size": 7078509,
+  "description": "W1R3S 靶场完整图文流程，包含 Cuppa CMS 文件包含、John口令恢复、SSH及sudo提权，15张配图，与博客帖子同步。"
+},
   {
     "name": "me and my girlfriend靶场————万不言.docx",
     "path": "me and my girlfriend靶场————万不言.docx",
