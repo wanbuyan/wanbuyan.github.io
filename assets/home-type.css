@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "Home Song";
+  src: url("./fonts/home-song.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.site-header .brand,
+[data-page="home"] #home-title,
+[data-page="home"] #home-posts-title,
+[data-page="home"] #home-games-title {
+  font-family: "STZhongsong", "华文中宋", "Home Song", "Songti SC", "SimSun", serif;
+  font-weight: 400;
+}
+
+.site-header .site-nav a,
+.site-header .site-search-toggle,
+.site-header .site-search-toggle kbd,
+[data-page="home"] .hero-copy > p,
+[data-page="home"] .hero-links a,
+[data-page="home"] .home-content-grid .section-heading > a {
+  font-family: "SimSun", "宋体", "Home Song", "Songti SC", serif;
+}
