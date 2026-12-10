@@ -22,11 +22,13 @@
       if(Array.isArray(saved.bests))saved.bests.slice(0,levels.length).forEach((item,i)=>{
         if(item&&Number.isInteger(item.turns)&&item.turns>=0&&item.turns<100000&&Number.isInteger(item.echoes)&&item.echoes>=0&&item.echoes<10000)progress.bests[i]={turns:item.turns,echoes:item.echoes};
       });
+      if(progress.bests[5])progress.unlocked=Math.max(progress.unlocked,7);
     }
   }catch{storageAvailable=false;}
   reduced.matches=progress.motion==='reduced';
   document.documentElement.dataset.motion=progress.motion;
   let levelIndex=progress.last,level=levels[levelIndex],state=E.initial(level),history=[],started=false;
+  let chapterPage=Math.floor(levelIndex/6);
   const scene=new window.EchoGardenScene(canvas,C,uiFont,reduced);
   const audio=new window.EchoGardenAudio({music:progress.music,effects:progress.sound,onChange:mode=>{app.dataset.music=mode;}});
   let lastRepeat=0,bump=null;
@@ -56,7 +58,7 @@
     app.dataset.phase=!started?'ready':state.won?'won':recording?'recording':'playing';
     app.classList.toggle('is-recording',recording);
     $('start-panel').hidden=started;
-    $('chapter').textContent='第 '+(levelIndex+1)+' 关'+' / '+levels.length;
+    $('chapter').textContent=String(levelIndex+1).padStart(2,'0')+' / '+levels.length;
     $('level-title').textContent=level.name;$('level-subtitle').textContent=level.subtitle;
     $('mode-label').textContent=!started?'准备就绪':state.won?'已完成':recording?'录制中':echo?'回放中':'移动中';
     $('star-count').textContent=state.collected.length+' / '+level.stars.length;
@@ -80,7 +82,9 @@
     $('next-button').textContent=levelIndex===levels.length-1?'返回第一关':'下一关';
     $('hint-text').textContent=level.hint;
     $('progress-count').textContent='已完成 '+progress.bests.filter(Boolean).length+' / '+levels.length;
-    $('level-buttons').replaceChildren(...levels.map((item,i)=>{
+    $('chapter-name').textContent=['一 · 初识回声','二 · 火线时序','三 · 风桥回廊'][chapterPage];
+    $('chapter-prev').disabled=chapterPage===0;$('chapter-next').disabled=chapterPage===2;
+    $('level-buttons').replaceChildren(...levels.map((item,i)=>({item,i})).filter(({i})=>Math.floor(i/6)===chapterPage).map(({item,i})=>{
       const button=document.createElement('button');button.type='button';button.className='level-button';button.textContent=String(i+1);button.disabled=i>=progress.unlocked;
       button.title=item.name;button.setAttribute('aria-label','第 '+(i+1)+' 关：'+item.name+(progress.bests[i]?'，已完成':''));
       if(i===levelIndex)button.setAttribute('aria-current','step');if(progress.bests[i])button.setAttribute('data-complete','');
@@ -93,15 +97,28 @@
     $('motion-toggle').textContent=reduced.matches?'动画：精简':'动画：流畅';
     $('motion-toggle').setAttribute('aria-pressed',String(!reduced.matches));
     if(message)$('status').textContent=message;
-    else if(state.won)$('status').textContent=levelIndex===levels.length-1?'六关已全部完成。':'下一关已解锁。';
+    else if(state.won)$('status').textContent=levelIndex===levels.length-1?'十八关已全部完成。':'下一关已解锁。';
     else $('status').textContent=recording?'移动和等待都会计入录制步数。':echo?'空格等待，Z 撤销，R 重新录制。':'集齐光点后进入出口。';
     const row=Math.floor(state.player/level.width)+1,col=state.player%level.width+1;
     canvas.setAttribute('aria-label',level.name+'。角色在第 '+row+' 行、第 '+col+' 列；已收集 '+state.collected.length+' 枚光点，共 '+level.stars.length+' 枚。'+echoText);
     $('board-caption').textContent=state.won?'本关完成。':recording?'按 R 回放刚录制的路线。':echo?'影子按录制路线移动，走完后停留。':'集齐光点后进入出口。';
-    controls();paint();
+    forecast();controls();paint();
+  }
+  function forecast(){
+    $('clock-label').textContent='下一步 · 第 '+(state.tick+1)+' 回合';
+    const short={fire:'火',bridge:'桥',wind:'风',gust:'吹送'},arrows={up:'↑',down:'↓',left:'←',right:'→'};
+    $('hazard-summary').textContent=level.obstacles.length?level.obstacles.map(o=>o.label+(o.kind==='wind'?' · 循环换向':' · '+o.period+' 回合一轮')).join(' / '):Object.entries(level.hold).some(([,n])=>n>1)?'石盘连续蓄力，离开后清空':'本关无时序机关';
+    $('forecast-list').replaceChildren(...Array.from({length:4},(_,i)=>{
+      const tick=state.tick+i+1,items=E.hazards(level,state,tick),li=document.createElement('li'),b=document.createElement('b'),span=document.createElement('span');
+      b.textContent=tick;const dangerous=items.filter(o=>o.active&&(o.kind==='fire'||o.kind==='bridge')),gust=items.find(o=>o.active&&o.kind==='gust');
+      li.classList.toggle('is-danger',dangerous.length>0);li.classList.toggle('is-gust',!dangerous.length&&Boolean(gust));
+      span.textContent=items.length?items.map(o=>short[o.kind]+(o.kind==='wind'?arrows[o.direction]:o.kind==='gust'?o.active?arrows[o.direction]:'停':o.active?o.kind==='bridge'?'关':'燃':o.kind==='bridge'?'开':'停')).join('·'):'平静';
+      li.title='第 '+tick+' 回合：'+items.map(o=>o.label+' '+(o.kind==='wind'?arrows[o.direction]:o.active?o.kind==='gust'?'吹送'+arrows[o.direction]:o.kind==='fire'?'喷火':'关闭':'安全')).join('，');
+      li.append(b,span);return li;
+    }));
   }
   function setLevel(index){
-    levelIndex=index;level=levels[index];state=E.initial(level);history=[];
+    levelIndex=index;chapterPage=Math.floor(index/6);level=levels[index];state=E.initial(level);history=[];
     canvas.style.aspectRatio=level.width+' / '+level.height;scene.setLevel(level,state);
     progress.last=index;save();$('hint').open=false;
     if(!reduced.matches)$('level-title').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
@@ -118,7 +135,7 @@
     const previous=state,result=E.act(level,state,command);
     if(!result.ok){$('status').textContent=result.message;sound('blocked');if(!reduced.matches){bump?.cancel();bump=$('board-stage').animate([{transform:'translateX(0)'},{transform:'translateX(-2px)'},{transform:'translateX(2px)'},{transform:'translateX(0)'}],{duration:150});}return;}
     history.push(E.clone(previous));if(history.length>500)history.shift();state=result.state;
-    scene.transition(previous,state,result.kind,result.events);
+    scene.transition(previous,state,result.kind,result.events,result.via);
     if(result.events.includes('win'))complete();
     if(result.events.includes('star')&&!reduced.matches)$('star-count').animate([{transform:'scale(1)',color:C.gold},{transform:'scale(1.15)',color:C.gold},{transform:'scale(1)'}],{duration:360,easing:'ease-out'});
     sound(result.kind);
@@ -143,6 +160,8 @@
   $('mobile-undo').addEventListener('click',undo);
   $('reset-button').addEventListener('click',()=>{sound('rewind');setLevel(levelIndex);});
   $('next-button').addEventListener('click',()=>setLevel((levelIndex+1)%levels.length));
+  $('chapter-prev').addEventListener('click',()=>{chapterPage=Math.max(0,chapterPage-1);update();});
+  $('chapter-next').addEventListener('click',()=>{chapterPage=Math.min(2,chapterPage+1);update();});
   document.querySelectorAll('[data-command]').forEach(button=>button.addEventListener('click',()=>action(button.dataset.command)));
   $('sound-toggle').addEventListener('click',()=>{progress.sound=!progress.sound;audio.setEffects(progress.sound);ensureAudio();save();update();});
   $('music-toggle').addEventListener('click',()=>{progress.music=!progress.music;audio.setMusic(progress.music);ensureAudio();save();update();});
@@ -165,6 +184,8 @@
   document.addEventListener('visibilitychange',()=>audio.setActive(!document.hidden));
   window.addEventListener('pagehide',()=>audio.setActive(false));
   window.addEventListener('pageshow',()=>audio.setActive(!document.hidden));
+  window.addEventListener('resize',resize);
+  window.visualViewport?.addEventListener('resize',resize);
   setLevel(levelIndex);
   $('start-button').textContent=progress.unlocked>1?'继续游戏':'开始游戏';
   window.BlogPageTransition?.ready();

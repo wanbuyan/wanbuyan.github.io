@@ -69,6 +69,7 @@
 !/echo-garden/audio.js
 !/echo-garden/engine.js
 !/echo-garden/game.js
+!/echo-garden/hazards.js
 !/echo-garden/index.html
 !/echo-garden/levels.js
 !/echo-garden/scene.js

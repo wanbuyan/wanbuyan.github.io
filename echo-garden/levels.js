@@ -20,6 +20,57 @@
       hint:'在 A 录入七步等待，再向下六格、向左三格到 B。回放后先取左下光点，再通过 A 门。',
       map:['###########','#S..a#.#*.#','#....#.#..#','#....#.B.E#','#....#*#..#','#....A.#..#','#..*.#.#..#','#b...#.#..#','###########']}
   ];
+  levels[5].name='合奏';
+  levels.push(
+    {name:'奇数火廊',subtitle:'第 2 行在奇数回合喷火。先等一拍，再穿过去。',capacity:14,
+      hint:'先录制向右三步到 A。回放后，在起点等待一回合，再向下通过火廊。影子不受火焰影响。',
+      obstacles:[{kind:'fire',axis:'row',index:2,period:2,active:[1],label:'横向喷口'}],
+      map:['#########','#S..a#..#','#....#..#','#....A*E#','#....#..#','#....#..#','#########']},
+    {name:'偶数火柱',subtitle:'偶数回合封住第 2 列，横穿之前先看预告。',capacity:16,
+      hint:'录下到 A 的路线并回放。站在火柱旁的安全格等待，再从奇数回合通过。',
+      obstacles:[{kind:'fire',axis:'column',index:2,period:2,active:[0],label:'纵向喷口'}],
+      map:['###########','#S...#....#','#..a.#.*..#','#....A...E#','#....#....#','###########']},
+    {name:'三拍',subtitle:'每三个回合喷火一次。火后有两步空当。',capacity:16,
+      hint:'录制向右、向下两格、再向右到 A。火线每逢 3 的倍数触发，利用前面的安全格等候。',
+      obstacles:[{kind:'fire',axis:'column',index:4,period:3,active:[0],label:'三拍喷口'}],
+      map:['#########','#S.#.#..#','#..#.#*.#','#..a.A.E#','#....#..#','#....#..#','#########']},
+    {name:'交叉火线',subtitle:'横线与竖线交替点火，从交叉处绕行。',capacity:16,
+      hint:'先录制到 A。横线奇数回合喷火，竖线偶数回合喷火；它们的交叉格始终危险，不必经过。',
+      obstacles:[{kind:'fire',axis:'row',index:2,period:2,active:[1],label:'横向喷口'},{kind:'fire',axis:'column',index:6,period:2,active:[0],label:'纵向喷口'}],
+      map:['#########','#S..a#..#','#....#..#','#....A*E#','#....#..#','#....#..#','#########']},
+    {name:'蓄力石盘',subtitle:'A 需要连续压住三回合，刻度满后才开门。',capacity:18,hold:{A:3},
+      hint:'录下从起点向上两格、向左三格到 A 的路线。回放后留在门外等待，石盘累计三回合后再进入。',
+      map:['#########','#a...#..#','#....#*.#','#...SA.E#','#....#..#','#########']},
+    {name:'火后开门',subtitle:'喷口连烧两拍、停两拍。让影子守住蓄力机关。',capacity:18,hold:{A:2},
+      hint:'录制向右三格到 A。回放后，等门前喷口熄灭，再连续走入 A 门。',
+      obstacles:[{kind:'fire',cells:[[4,3]],period:4,active:[0,1],label:'门前喷口'}],
+      map:['#########','#S..a#..#','#....#..#','#....A*E#','#....#..#','#....#..#','#########']},
+    {name:'潮汐石桥',subtitle:'桥每四拍开放两拍。对准时机连续通过。',capacity:18,
+      hint:'录下到 A 的路线。石桥只在周期的第 2、3 拍通行，可先停在门里等候；上方光点也要收集。',
+      obstacles:[{kind:'bridge',cells:[[6,3],[7,3]],period:4,active:[0,1],label:'双格石桥'}],
+      map:['###########','#S..a#....#','#....#.*..#','#....A...E#','#....#....#','#....#....#','###########']},
+    {name:'借风过隙',subtitle:'奇数回合，门内的风会把角色送到右侧石台。',capacity:16,
+      hint:'录制向右三步到 A。回放后到门前等候，在奇数回合进入 A 门，借风越过缺口；右上方还有光点。',
+      obstacles:[{kind:'gust',cells:[[5,3]],period:2,active:[1],direction:'right',toColumn:7,label:'越隙风场'}],
+      map:['###########','#S..a##...#','#....##.*.#','#....A#..E#','#....##...#','###########']},
+    {name:'落到下庭',subtitle:'每三回合起一次风，从上庭落到下庭。',capacity:18,
+      hint:'录制向上一步、向右两步到 A。回放后穿过 A 门，到门后风场上等待；第 1、4、7…回合会向下吹送。',
+      obstacles:[{kind:'gust',cells:[[5,2]],period:3,active:[1],direction:'down',toRow:4,label:'下行风场'}],
+      map:['###########','#..a#######','#S..A.#####','###########','#.....*..E#','#.........#','###########']},
+    {name:'双盘守候',subtitle:'两座石盘都要蓄力，让回放里的等待发挥作用。',capacity:24,hold:{A:2,B:2},
+      hint:'先录到 A，等六步再向下四格、向左三格到 B。回放时先穿 A 门，再等 B 蓄力完成。',
+      obstacles:[{kind:'wind',cells:[[6,3]],directions:['down','right'],label:'门间风道'}],
+      map:['###########','#S..a#.#..#','#....#*#..#','#....A.B.E#','#....#.#..#','#b...#.#..#','###########']},
+    {name:'错拍回廊',subtitle:'三拍火线与四拍石桥同时运行，按下一步预告走。',capacity:28,
+      hint:'录到 A，等待八步后再向下六格、向左三格到 B；穿火线前补一次安全等待。回放时先取左下光点。',
+      obstacles:[{kind:'fire',axis:'row',index:6,period:3,active:[0],label:'下廊喷口'},{kind:'bridge',cells:[[6,5]],period:4,active:[0,1],label:'中庭石桥'}],
+      map:['###########','#S..a#.#*.#','#....#.#..#','#....#.B.E#','#....#*#..#','#....A.#..#','#..*.#.#..#','#b...#.#..#','###########']},
+    {name:'最后一庭',subtitle:'把火线、石桥、风道与蓄力门编进同一段回声。',capacity:32,hold:{A:2,B:3},
+      hint:'先到 A 录入足够的等待，再绕到左下 B。回放后先取左侧光点，观察火线与石桥，等影子替你守住两道门。',
+      obstacles:[{kind:'fire',axis:'row',index:4,period:4,active:[0,1],label:'中庭喷口'},{kind:'bridge',cells:[[8,2]],period:3,active:[0],label:'出口石桥'},{kind:'wind',cells:[[6,3]],directions:['up','right'],label:'折返风道'},{kind:'gust',cells:[[8,3]],period:3,active:[1],direction:'up',toRow:1,label:'上行风场'}],
+      map:['###########','#S..a#.#*.#','#....#.#..#','#....#.B.E#','#....#*#..#','#....A.#..#','#..*.#.#..#','#b...#.#..#','###########']}
+  );
+  levels.forEach((level,index)=>{level.chapter=index<6?'初识回声':index<12?'火线时序':'风桥回廊';level.chapterIndex=Math.floor(index/6);});
   if(typeof module==='object'&&module.exports)module.exports=levels;
   else root.EchoGardenLevels=levels;
 })(typeof window==='object'?window:globalThis);
