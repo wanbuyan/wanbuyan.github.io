@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+:root{--ink:#282b24;--paper:#f8f4e9;--red:#993b2a;--line:#cfc6ad;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--kai:KaiTi,STKaiti,"Kaiti SC",var(--serif)}
+body{margin:0;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+button,a,input{touch-action:manipulation}
+button:disabled{cursor:default;opacity:.38}
+:focus-visible{outline:3px solid #ad7721;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif)}
+.seal{background:var(--red);color:#fff4da;border:3px double #fff4da;border-radius:4px;font:bold 16px/1 var(--kai);writing-mode:vertical-rl;letter-spacing:2px;padding:4px 2px 2px;transform:rotate(-4deg);display:inline-block}
+.portrait{background:#f7efdc;position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:50%}
+.portrait img,.art img{position:absolute;left:50%;top:44%;width:225%;max-width:none;height:auto;translate:calc(-1 * var(--px)) calc(-1 * var(--py));mix-blend-mode:multiply;pointer-events:none}
+dialog{width:min(600px,94%);color:var(--ink);background:var(--paper);border:1px solid #b1a27d;outline:1px solid #cabc98;outline-offset:-6px;box-shadow:0 16px 80px #14221f52;padding:8px 24px 24px;max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#081714ad}
+body:has(dialog[open]){overflow:hidden}
+.sheet-bar{position:sticky;z-index:5;top:-8px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--paper);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.sheet-bar h2{font-size:22px}
+#close{font:28px/40px Arial;width:40px}
+#close:hover,dialog a:hover{color:var(--red)}
+dialog p{line-height:1.85}
+dialog a{color:#853924;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:600px){dialog{padding-inline:16px}.sheet-bar h2{font-size:19px}}
+#motion{display:inline-flex;gap:6px;align-items:center;min-height:36px}
+#motion:after{content:"";display:block;width:22px;height:12px;border-radius:8px;border:1px solid currentColor;background:radial-gradient(circle at 5px center,currentColor 3px,transparent 3.8px);opacity:.68}
+#motion[aria-pressed=true]:after{background:radial-gradient(circle at 15px center,currentColor 3px,transparent 3.8px);opacity:1}
+html.still body,html.still body *,html.still body *::before,html.still body *::after,html.still #sheet::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 106">
+  <defs>
+    <linearGradient id="canvas" x2=".9" y2=".55">
+      <stop stop-color="#f5c777"/><stop offset=".72" stop-color="#ffedbf"/><stop offset="1" stop-color="#deb16b"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#ffda92" stroke-linecap="round">
+    <path d="M10 93Q56 92 78 96T181 91M54 99Q81 102 127 99M29 89H5M132 95L157 93" stroke-width="1.6"/>
+    <path d="M146 90Q169 89 180 78M167 84L172 78M8 85L48 87" stroke-width="2.4"/>
+  </g>
+  <path d="M49 80L92 13L146 78" fill="none" stroke="#442c1c" stroke-width="1.7"/>
+  <path d="M94 79L92 5" stroke="#382a1e" stroke-width="4"/>
+  <path d="M92 15Q111 38 106 68L55 72Q67 53 66 24Z" fill="url(#canvas)" stroke="#50301e" stroke-width="2"/>
+  <path d="M66 30L97 22M66 39L100 31M65 48L103 41M63 57L106 52M59 66L106 62" stroke="#92603b" stroke-width="1.7" fill="none"/>
+  <path d="M93 6Q79 0 69 10L48 9Q55 14 72 14T93 11" fill="#ae3924" stroke="#ffc380"/>
+  <path d="M25 74Q67 84 129 76Q152 74 168 64L148 88Q83 95 44 88Z" fill="#202d2b" stroke="#e9b15a" stroke-width="2.6"/>
+  <path d="M40 82Q102 90 151 78M129 76V71L159 69" stroke="#a46e33" stroke-width="2" fill="none"/>
+  <path d="M31 79Q41 68 36 58L42 51L49 57L47 72L57 79M33 53L42 47L54 53Z" fill="#182b29" stroke="#f2cc82" stroke-width="1.6"/>
+  <path d="M49 57L14 96" stroke="#c8985e" stroke-width="2.8"/>
+  <g fill="#ffdc8b"><circle cx="125" cy="66" r="4"/><circle cx="179" cy="72" r="2"/><circle cx="164" cy="87" r="1.6"/></g>
+</svg>

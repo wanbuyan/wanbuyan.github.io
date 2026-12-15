@@ -1,6 +1,7 @@
 "use strict";
 
 const games = [
+  { name: "梁山争渡", href: "shuihu/game.html", image: "assets/images/liangshan-cover.svg", alt: "梁山争渡，水泊月夜与三张人物牌", key: "liangshan", description: "水浒策略卡牌，三路布阵争旗", tags: ["策略卡牌", "水浒人物", "三路布阵"] },
   { name: "回声庭院", href: "echo-garden/index.html", image: "assets/images/echo-cover.svg", alt: "回声庭院：角色与影子配合开启机关", key: "echo", description: "录制回声，穿过火线，借风越过缺口", tags: ["路线解谜", "十八关", "触屏可玩"] },
   { name: "象棋", href: "chess/index.html", image: "assets/images/chess-cover.svg", key: "chess", description: "盲棋、技能挑战、练习与沙盘推演", tags: ["盲棋", "练习指导", "沙盘推演"] },
   { name: "贪吃蛇", href: "gameGPT/neon-serpent/dist/index.html", image: "assets/images/snake-cover.svg", key: "snake", description: "随机强化、连击冲刺与触屏操作", tags: ["随机强化", "连击冲刺", "触屏可玩"] }
@@ -34,6 +35,7 @@ for (const list of document.querySelectorAll("[data-game-list]")) {
     img.height = 900;
     img.loading = "lazy";
     picture.append(img);
+    if (game.key === "liangshan") picture.append(document.createElement("span"));
     const caption = document.createElement("div");
     caption.className = "game-caption";
     const text = document.createElement("div");

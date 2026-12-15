@@ -89,7 +89,8 @@ main { flex: 1; }
 .art-page:first-child { transform: rotate(-3deg); }
 .art-page:last-child { transform: rotate(3deg) translateY(8px); }
 .art-page img { width: 100%; height: 292px; object-fit: contain; }
-.art-page > span { display: block; text-align: center; padding-top: var(--space); padding-bottom: var(--space); font-size: 13px; color: var(--color-ink-2); }
+.art-page > .art-name { display: block; text-align: center; padding-top: var(--space); padding-bottom: var(--space); font-size: 13px; color: var(--color-ink-2); }
+.art-name:hover { color: var(--color-accent); text-decoration: underline; }
 .art-description { padding: 0 var(--space) var(--space); color: var(--color-muted); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
 .inscription-note { flex-basis: 100%; font-size: 11px; line-height: 1.7; }
 .hero-art figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); margin-top: calc(var(--space) * 3); color: var(--color-muted); font-size: 12px; }
@@ -123,6 +124,16 @@ main { flex: 1; }
 .game-card { min-width: 0; background: var(--color-white); border-radius: var(--radius); overflow: clip; }
 .game-picture { display: block; margin: calc(var(--space) * 2) calc(var(--space) * 2) 0; overflow: clip; background: var(--color-image-paper); border-radius: var(--radius-control); aspect-ratio: 24 / 13; }
 .game-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.game-picture-liangshan { position: relative; isolation: isolate; }
+.game-picture-liangshan::before, .game-picture-liangshan::after, .game-picture-liangshan span {
+  content: ""; position: absolute; height: 66%; aspect-ratio: .69; top: 52%; left: 50%; transform-origin: 50% 104%;
+  background: #fff0d1 center top / 121% auto no-repeat; background-blend-mode: multiply;
+  border-radius: 3px; border: 1px solid #d1b177; outline: 1px solid #b78745; outline-offset: -3px;
+  box-shadow: 0 2px 6px #0b151686;
+}
+.game-picture-liangshan::before { transform: translate(-72%,-48%) rotate(-19deg); background-image: url(../资料/水浒人物/鲁智深.jpeg); }
+.game-picture-liangshan::after { transform: translate(-28%,-48%) rotate(19deg); background-image: url(../资料/水浒人物/扈三娘.jpeg); }
+.game-picture-liangshan span { transform: translate(-50%,-54%); background-image: url(../资料/水浒人物/林冲-03.jpeg); z-index: 1; }
 .game-caption { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--space) * 2); padding: calc(var(--space) * 3); }
 .game-caption h2, .game-caption h3 { font-size: 24px; font-weight: 600; }
 .game-caption p { color: var(--color-muted); margin-top: var(--space); font-size: 13px; line-height: 1.8; }

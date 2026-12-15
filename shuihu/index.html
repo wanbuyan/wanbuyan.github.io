@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'sha256-RIOHS3/fGTXYFaTTsOOBeuYS3XxUevienz/Zvk6hcxs=' 'sha256-ox19Dk7N5nTMtQh644d5eYY7zoFLyFrg4m83L6kluks='; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none';">
+  <style id="blog-frame-gate">html{background:#f8f7f3}body,dialog{display:none!important}</style>
+  <script src="../assets/frame-guard.js?v=20261130-1"></script>
+  <noscript><style>html::before{content:"请启用 JavaScript 后打开此页面。";display:block;padding:24px;color:#292a26;font:16px sans-serif}</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水浒人物关系图谱 · 万不言的博客</title>
+  
+  <link rel="stylesheet" href="book.css?v=20261214-2">
+  <link rel="stylesheet" href="atlas.css?v=20261215-2">
+  <link rel="stylesheet" href="network.css?v=20261214-3">
+  <script defer src="../assets/artworks.js"></script>
+  <script defer src="../assets/artwork-relations.js?v=20261214-1"></script>
+  <script defer src="people.js?v=20261215-3"></script>
+  <script defer src="book-motion.js?v=20261214-2"></script>
+  
+  <script defer src="positions.js?v=20261214-3"></script>
+  <script defer src="network.js?v=20261215-2"></script>
+  <script defer src="atlas.js?v=20261215-2"></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="../index.html#home">‹　万不言的博客</a>
+    <button id="motion" aria-pressed="false">动效</button>
+    <a href="game.html"><span>策略卡牌 · </span>梁山争渡　›</a>
+  </header>
+  <main>
+    <div class="heading">
+      <div class="title"><span class="seal" aria-hidden="true">水浒</span><h1>人物关系图谱</h1></div>
+      <div class="view-switch" role="group" aria-label="切换图谱视图">
+        <button id="back-map" aria-pressed="true" aria-controls="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 5 15m3 3 9 1m-3-13 5 10M6 15l5-3 6 5m-5-5V7"/><circle cx="12" cy="4" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="19" r="2.5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          关系总览
+        </button>
+        <button id="single-view" aria-pressed="false" aria-controls="single ledger">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3.5"/><path d="M5 19a7.5 7.5 0 0 1 14 0"/></svg>
+          单人图谱
+        </button>
+      </div>
+      <div class="tools">
+        <button id="index"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>人物索引<span>姓名、绰号</span></button>
+        <button id="find">查两人关系</button>
+      </div>
+    </div>
+    <section id="overview" aria-label="水浒全图">
+      <div class="net-tools">
+        <div class="locate">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="seek" aria-label="在全图中寻找人物" autocomplete="off" placeholder="找人物、绰号或别名">
+          <div id="matches" hidden></div>
+        </div>
+        <div id="legend" aria-label="关系类型"></div>
+        <span id="scale-info"></span>
+      </div>
+      <div id="workspace">
+        <div id="viewport" tabindex="0" aria-label="拖动画面，使用滚轮或双指缩放，点击人物查看关系">
+          <div id="stars"><svg id="threads" aria-hidden="true"></svg></div>
+          <div class="zoom-pad">
+            <button id="zoom-out" aria-label="缩小">−</button>
+            <button id="fit" title="复位" aria-label="还原全图">100%</button>
+            <button id="zoom-in" aria-label="放大">＋</button>
+          </div>
+        </div>
+        <div id="person-panel" hidden></div>
+      </div>
+      <div class="net-foot"><button id="restore">还原全图</button><span id="trace" aria-live="polite"></span><span>拖动平移 · 滚轮或双指缩放</span></div>
+    </section>
+    <div id="single" class="spread" hidden>
+      <section class="map" aria-label="人物关系">
+        <nav id="filters" aria-label="按关系筛选"></nav>
+        <div id="web"></div>
+        <div class="pages"><button id="prev" aria-label="上一组">‹</button><span id="position" aria-live="polite"></span><button id="next" aria-label="下一组">›</button></div>
+      </section>
+      <aside>
+        <div class="byline"><h2 id="name"></h2><span id="nick"></span></div>
+        <button id="full" aria-label="放大原画"><img id="painting" alt=""><span aria-hidden="true">⤢</span></button>
+        <div class="plates"><span>戴敦邦 · 水浒人物</span><div id="versions"></div></div>
+        <p id="inscription"></p>
+      </aside>
+    </div>
+    <section id="ledger" class="ledger" hidden><h2 id="related"></h2><div id="list"></div></section>
+    <footer><span id="total"></span><span>同场含同一情节、职司或阵营。群像按画题归类。〔未辨〕为原画题字待考。</span>
+    <a href="https://zh.wikisource.org/wiki/水滸傳_(120回本)" target="_blank" rel="noopener noreferrer">原著回目 ↗</a>
+    <a href="https://www.sohu.com/a/449542309_523187" target="_blank" rel="noopener noreferrer">插图出处 ↗</a></footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-bar"><h2 id="sheet-title"></h2><button type="button" id="close" aria-label="关闭">×</button></div>
+    <div id="sheet-body"></div>
+  </dialog>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3d71096053374a75a61493e55ebfed2f"}'></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="fog" x2="0" y2="1"><stop stop-color="#7c9c91"/><stop offset="1" stop-color="#819e91" stop-opacity="0"/></linearGradient>
+ <linearGradient id="hill" x2=".3" y2="1"><stop stop-color="#244948"/><stop offset="1" stop-color="#528583" stop-opacity=".08"/></linearGradient>
+ <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04 .115" numOctaves="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="17" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <g id="boat" fill="#102729"><path d="M0 2Q83 10 141 -4L124 11H20ZM23 3Q24 -24 50 -21L81 -19Q98 -19 99 3Z"/><path d="M112 5l-1 -14 -4 -14 6 -8 4 1 5 14 -3 21zM104 -30l9 -7 12 4z"/><path d="M115 -19l53 36M20 -6l-37 -6" stroke="#102729" stroke-width="2"/><path d="M34 -16q20 -4 19 18M51 -19q18 0 17 18M71 -18q17 -1 15 16" fill="none" stroke="#889387" stroke-width="1.5"/></g>
+ <path id="goose" fill="#1c3330" d="M0 0Q17 -1 21 7Q26 3 38 6Q26 6 20 11Q16 3 0 0Z"/>
+ <g id="rush" fill="#102522">
+ <path d="M65 164Q58 77 18 32Q67 68 65 164M65 164Q75 82 112 50Q69 66 65 164M66 149Q88 109 132 110Q83 101 66 149M65 164Q34 81 -6 77Q23 74 65 164M66 162Q93 47 54 1Q85 27 66 162M64 155Q59 90 32 88Q50 85 64 155"/>
+ <path fill="none" stroke="#102522" stroke-width="2" d="M66 168Q72 56 23 10M63 168Q56 53 102 27"/><path d="M32 21L0 -7 13 -11ZM95 33L134 8L114 11Z"/>
+ </g>
+</defs>
+<g opacity=".55" filter="url(#ink)" fill="url(#fog)">
+ <path d="M-5 150L46 126 130 186 205 160 233 173 309 100 349 84 394 149 420 147 531 232 613 189 639 196 652 176 775 265 880 212 953 243 1014 169 1062 157 1125 86 1147 111 1165 109 1212 169 1242 140 1314 220 1361 123 1417 200 1522 91 1605 114V480H-5Z"/>
+</g>
+<g filter="url(#ink)" fill="url(#hill)">
+ <path d="M-5 158L34 178 79 238 123 226 161 280 187 269 222 295 255 286 320 373 424 308 487 384 568 347 626 412 758 475H-5Z"/>
+ <path d="M1599 104L1542 185 1516 181 1463 240 1439 265 1405 257 1360 304 1317 284 1270 353 1219 331 1177 368 1153 362 1041 440 917 477H1610Z"/>
+ <path d="M-10 312L63 311 88 374 167 400 222 459 430 527H-10ZM1610 268L1505 340 1488 390 1442 412 1378 459 1221 503H1610Z"/>
+</g>
+<g opacity=".85"><use href="#goose" transform="translate(124 132)"/><use href="#goose" transform="translate(167 95) scale(.64)"/><use href="#goose" transform="translate(193 116) scale(.48)"/><use href="#goose" transform="translate(1310 113) scale(.62)"/><use href="#goose" transform="translate(1267 95) scale(.72)"/></g>
+<g fill="none" stroke="#678884" opacity=".45" stroke-linecap="round">
+<path d="M0 510l540 -3m500 2 560 -5M0 525h315m25 1 162 2m522 -9 236 5m75 6 293 -3M80 544l500 -6m370 12 612 -4M0 568l224 4m-76 13 239 -4m834 -10 344 -4M0 619h197m1070 -8 216 5M1184 628h327m-300 8 240 4m-118 12h161m-26 8h-255M0 681l258 -8m-9 12 216 2m944 8 253 -8"/>
+<path stroke-width="3" d="M40 566h69m-57 9 207 2m1112 -4 80 -1m-20 64 120 -1M102 622h225m-281 9 124 2"/>
+</g>
+<use href="#boat" transform="translate(80 552) scale(.7)"/><use href="#boat" transform="translate(1520 597) scale(-.94 .94)"/>
+<g opacity=".9">
+<use href="#rush" transform="translate(40 639)"/><use href="#rush" transform="translate(0 552) scale(1.4)"/><use href="#rush" transform="translate(262 664) scale(-.89 .89)"/><use href="#rush" transform="translate(330 728) scale(-.6 .6)"/>
+<use href="#rush" transform="translate(1532 540) scale(1.6)"/><use href="#rush" transform="translate(1597 630) scale(-1.1 1.1)"/><use href="#rush" transform="translate(1490 697) scale(-.68 .68)"/>
+</g>
+</svg>

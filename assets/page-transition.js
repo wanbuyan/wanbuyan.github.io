@@ -131,6 +131,8 @@
     function onError(event) {
       if (destroyed || leaving) return;
       const element = event.target;
+      // 统计脚本被浏览器拦截或离线时，游戏本身仍可正常加载。
+      if (element instanceof HTMLScriptElement && element.src === "https://static.cloudflareinsights.com/beacon.min.js") return;
       const resourceError = element instanceof HTMLScriptElement || element instanceof HTMLLinkElement && element.getAttribute("href") === "style.css";
       if (!resourceError && !(event instanceof ErrorEvent && event.filename)) return;
       failed = true;

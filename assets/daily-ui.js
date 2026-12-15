@@ -35,7 +35,10 @@
       image.height = artwork.height;
       image.alt = "戴敦邦绘：" + artwork.character;
       card.dataset.artworkId = artwork.id;
-      card.querySelector(".art-name").textContent = artwork.character;
+      const name = card.querySelector(".art-name");
+      name.textContent = artwork.character;
+      name.href = "shuihu/index.html#" + encodeURIComponent(artwork.character);
+      name.title = "查看" + artwork.character + "的人物关系";
       card.querySelector(".art-description").textContent = artwork.description;
     });
     document.querySelector("#inscription-note").hidden = !selected.some(artwork => artwork.description.includes("〔未辨〕"));

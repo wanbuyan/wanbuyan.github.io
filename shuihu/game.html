@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'sha256-RIOHS3/fGTXYFaTTsOOBeuYS3XxUevienz/Zvk6hcxs=' 'sha256-ox19Dk7N5nTMtQh644d5eYY7zoFLyFrg4m83L6kluks='; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none';">
+  <style id="blog-frame-gate">html{background:#f8f7f3}body,dialog{display:none!important}</style>
+  <script src="../assets/frame-guard.js?v=20261130-1"></script>
+  <noscript><style>html::before{content:"请启用 JavaScript 后打开此页面。";display:block;padding:24px;color:#292a26;font:16px sans-serif}</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>梁山争渡 · 万不言的博客</title>
+  <link rel="stylesheet" href="../assets/page-transition.css?v=20261123-5">
+  <script src="../assets/page-transition.js?v=20261214-1" data-title="梁山争渡" data-wait="game"></script>
+  <link rel="stylesheet" href="book.css?v=20261214-2">
+  <link rel="stylesheet" href="game.css?v=20261214-2">
+  <link rel="stylesheet" href="motion.css?v=20261214-2">
+  <link rel="stylesheet" href="opening.css?v=20261215-1">
+  <script defer src="../assets/artworks.js"></script>
+  <script defer src="../assets/artwork-relations.js?v=20261214-1"></script>
+  <script defer src="people.js?v=20261215-3"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="book-motion.js?v=20261214-2"></script>
+  <script defer src="samples.js?v=20261215-1"></script>
+  <script defer src="foley.js?v=20261215-1"></script>
+  <script defer src="ferry-motion.js?v=20261215-1"></script>
+  <script defer src="game.js?v=20261215-1"></script>
+</head>
+<body class="waiting">
+  <div id="lake" aria-hidden="true">
+    <div class="haze"></div>
+    <div class="reflection"></div>
+  </div>
+  <header>
+    <a href="../index.html#games">‹　自制游戏</a>
+    <div class="brand"><span class="seal" aria-hidden="true">水浒</span><h1>梁山争渡</h1></div>
+    <nav><button id="rules">玩法</button><button id="book">牌谱</button><button id="restart">重开</button>
+      <button id="motion" aria-pressed="false">动效</button>
+      <button id="sound" aria-label="音效" aria-pressed="false" title="音效开关">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 10 5 5m-5 0 5-5"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <section id="opening" aria-label="梁山争渡">
+    <div class="opening-wordmark"><span class="seal">水浒</span><h1>梁山争渡</h1></div>
+    <div class="motto">三路布阵　水泊争旗</div>
+    <div id="fan" aria-hidden="true"></div>
+    <div class="start-actions">
+      <button id="begin">开始对局</button>
+      <button id="choose">初游　·　选择难度</button>
+    </div>
+    <a class="atlas-link" href="index.html">水浒人物关系图谱　›</a>
+  </section>
+  <main inert>
+    <div class="scores">
+      <div class="faction"><span>我方</span><b id="mine">0</b></div>
+      <div class="rounds"><h2 id="round"></h2><div id="tides"></div></div>
+      <div class="faction"><b id="theirs">0</b><span>对手</span></div>
+    </div>
+    <section id="field" aria-label="三路战局"></section>
+    <div class="orders">
+      <div><button id="reset">撤回</button><button id="boat" aria-pressed="false">援舟 +2</button></div>
+      <p id="hint" aria-live="polite"></p>
+      <button id="play">交锋</button>
+    </div>
+    <section id="hand" aria-label="我方手牌"></section>
+    <footer><a href="index.html">水浒人物关系图谱　›</a><span id="record"></span><span>人物绘画 · 戴敦邦</span></footer>
+  </main>
+  <div id="ceremony" hidden aria-live="polite">
+    <div id="gold-scene">
+      <div class="scene-crest" aria-hidden="true">
+        <svg viewBox="0 0 256 104" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="137" cy="39" r="32" fill="currentColor" opacity=".24" stroke="none"/>
+          <path d="M67 86H5m23 7h77m-46 6h22m9-14h42m25 1h87m-91 7h52m-63 6h19"/>
+          <g class="ridge"><path d="M21 80l47-38 16 7 40-40 16 23 13 7 12 16 19-11 48 35M86 66l37-46-6 18 7-6 19 29M69 47 51 71m71-16-22 21m80-26 13 15 4-4 16 14"/></g>
+          <g class="shore"><path d="M24 76Q62 60 97 65T212 60M76 80q10-9 54-9t63-5M45 57h56m61-9h64M82 61q0-25-17-42m17 42q0-39 15-54M84 58q5-21 26-30m-22 3 13-25M70 25 60 13M54 57q1-15-12-22"/><path d="M179 29q9-3 14 4 4-6 16-6m-42-12q6-2 10 2 5-4 9-3"/></g>
+          <g class="fort"><path d="M35 80h177m-140 0V33m29 47V33M61 33q23 0 26-18 7 17 27 18Zm16 12h17M86 15V3l16 4-16 3m68 70V33m29 47V33m-40 0q20-1 25-18 7 15 27 18Zm17 12h17m-9-30V3l15 4-15 3M42 78V58l30 8m110 0 31-8v22M101 56h53m-48-9h44m-41 33V56m37 24V56m-28 22V63h19v15"/></g>
+        </svg>
+      </div>
+      <span id="stage-round"></span>
+      <h2 id="gold-name"></h2>
+      <div class="stakes"><i></i>争夺点 · 二旗<i></i></div>
+    </div>
+    <button id="skip-opening">跳过入场 ›</button>
+  </div>
+  <div id="effects" aria-hidden="true" inert></div>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-bar"><h2 id="sheet-title"></h2><button type="button" id="close" aria-label="关闭">×</button></div>
+    <div id="sheet-body"></div>
+  </dialog>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3d71096053374a75a61493e55ebfed2f"}'></script>
+</body>
+</html>

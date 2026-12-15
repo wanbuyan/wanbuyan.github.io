@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 224">
+ <defs>
+  <pattern id="wave" width="40" height="24" patternUnits="userSpaceOnUse">
+   <path d="M-20 12a20 20 0 0 1 40 0 20 20 0 0 1 40 0M-16 12a16 16 0 0 1 32 0m8 0a16 16 0 0 1 32 0M-12 12a12 12 0 0 1 24 0m16 0a12 12 0 0 1 24 0M0 24a20 20 0 0 1 40 0M4 24a16 16 0 0 1 32 0M8 24a12 12 0 0 1 24 0" fill="#183b39" stroke="#cba765" stroke-width=".85"/>
+  </pattern>
+ </defs>
+ <rect width="160" height="224" rx="6" fill="#133632"/>
+ <rect x="7" y="7" width="146" height="210" fill="url(#wave)" opacity=".46"/>
+ <g stroke="#edd099" fill="none"><rect x="4" y="4" width="152" height="216" rx="4" stroke-width="2"/>
+ <path d="M11 25h14V11h110v14h14v174h-14v14H25v-14H11Z"/>
+ <path d="M17 17h14v14H17zM129 17h14v14h-14zM17 193h14v14H17zM129 193h14v14h-14z"/>
+ <circle cx="80" cy="112" r="52" fill="#1b3834"/><circle cx="80" cy="112" r="47" stroke-width="2"/>
+ <path d="m41 122 72-6-11 9-47 3-8-3ZM77 79v38m2-34q14 9 15 27l-16 3zm-6 3q-2 9-17 28l17-1zM55 134h48m-34 6h28m-22 5h8" fill="#d4b171"/>
+ <circle cx="100" cy="90" r="7" fill="#ba5030"/></g>
+</svg>
