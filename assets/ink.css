@@ -1,0 +1,307 @@
+:where(.library,.notes,.album,.lost){--red:#a93627;--dark:#292a26;--ivory:#f8f7f3;--bark:#726955;--line:#dedbd0;--jade:#324e49;--song:STZhongsong,"华文中宋",STSong,"Songti SC",SimSun,serif;--kai:KaiTi,STKaiti,"Kaiti SC",serif;--brush:STXingkai,STKaiti,KaiTi,serif}
+:where(.library,.notes,.album,.lost) button,:where(.library,.notes,.album,.lost) select{color:inherit;background:none;border:none;padding:0}
+:where(.library,.notes,.album,.lost) select{cursor:pointer}
+:where(.library,.notes,.album,.lost) button:hover,:where(.library,.notes,.album,.lost) a:hover,:where(.library,.notes,.album,.lost) select:hover{color:var(--red)}
+:where(.library,.notes,.album,.lost) button:disabled:hover{color:inherit}
+:where(.library,.notes,.album,.lost) #compact{display:none}
+:where(.library,.notes,.album,.lost) .site-header{position:relative;z-index:2}
+:where(.library,.notes,.album,.lost) h1,:where(.library,.notes,.album,.lost) h2,:where(.library,.notes,.album,.lost) h3{font:400 40px/1.3 var(--song);letter-spacing:.04em}
+:where(.library,.notes,.album,.lost) h2{font-size:23px}
+:where(.library,.notes,.album,.lost) .row-tools,:where(.library,.notes,.album,.lost) .field,:where(.library,.notes,.album,.lost) .dtop,:where(.library,.notes,.album,.lost) .library-heading,:where(.library,.notes,.album,.lost) .library-heading>div,:where(.library,.notes,.album,.lost) .directory,:where(.library,.notes,.album,.lost) #crumb,:where(.library,.notes,.album,.lost) .download,:where(.library,.notes,.album,.lost) .filename,:where(.library,.notes,.album,.lost) .row-tools>a,:where(.library,.notes,.album,.lost) .row-tools button,:where(.library,.notes,.album,.lost) .folio-head a,:where(.library,.notes,.album,.lost) .folio-head button,:where(.library,.notes,.album,.lost) .bar button,:where(.library,.notes,.album,.lost) .bar label,:where(.library,.notes,.album,.lost) .edhead button,:where(.library,.notes,.album,.lost) .leaf-actions a,:where(.library,.notes,.album,.lost) .way nav a{display:flex;align-items:center;gap:8px}
+:where(.library,.notes,.album,.lost) .row-tools{gap:24px}
+:where(.library,.notes,.album,.lost) .field{border:1px solid var(--line);background:#fff;border-radius:7px;padding:0 16px;color:#696b61;min-height:44px;gap:12px}
+:where(.library,.notes,.album,.lost) .field:focus-within{border-color:#ad9785}
+:where(.library,.notes,.album,.lost) .field input{font-size:14px;outline:none;border:none;background:transparent;color:var(--dark);width:100%;min-width:0}
+:where(.library,.notes,.album,.lost) .field .icon{width:18px}
+:where(.library,.notes,.album,.lost) .accent,:where(.library,.notes,.album,.lost) .download,:where(.library,.notes,.album,.lost) .edhead button,:where(.library,.notes,.album,.lost) .leaf-actions a:first-child,:where(.library,.notes,.album,.lost) .stream a{color:var(--red)}
+:where(.library,.notes,.album,.lost) .accent:hover,:where(.library,.notes,.album,.lost) .download:hover,:where(.library,.notes,.album,.lost) .stream a:hover,:where(.library,.notes,.album,.lost) .leaf-actions a:hover,:where(.library,.notes,.album,.lost) .edhead button:hover{text-decoration:underline;text-underline-offset:4px}
+:where(.library,.notes,.album,.lost) dialog{color:inherit;background:#faf8f1;border:0;padding:24px 32px 32px;border-radius:9px;width:min(860px,94vw);max-height:90vh;box-shadow:0 20px 72px #261a1055}
+:where(.library,.notes,.album,.lost) dialog::backdrop{background:#171f20a6}
+:where(.library,.notes,.album,.lost) .dtop,:where(.library,.notes,.album,.lost) .directory,:where(.library,.notes,.album,.lost) .library-heading,:where(.library,.notes,.album,.lost) .zoomhead{justify-content:space-between}
+:where(.library,.notes,.album,.lost) .dtop{margin-bottom:18px}
+:where(.library,.notes,.album,.lost) #summary{font-size:13px;color:#646254;margin:14px 0}
+:where(.library,.notes,.album,.lost) #hits{max-height:55vh;overflow:auto}
+:where(.library,.notes,.album,.lost) .hitgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+:where(.library,.notes,.album,.lost) .plateHit{display:flex;gap:10px;padding:5px;align-items:center;font:17px var(--song)}
+:where(.library,.notes,.album,.lost) .plateHit img{width:52px;height:72px;object-fit:contain;mix-blend-mode:multiply}
+:where(.library,.notes,.album,.lost) .plateHit small,:where(.library,.notes,.album,.lost) .hit small{display:block;font:12px/1.5 var(--font-body);margin-top:6px;color:#706953}
+:where(.library,.notes,.album,.lost) .hit{display:flex;align-items:baseline;gap:16px;padding:8px 12px;font-size:15px}
+:where(.library,.notes,.album,.lost) .plateHit:hover,:where(.library,.notes,.album,.lost) .hit:hover{background:#eeeadd}
+:where(.library,.notes,.album,.lost) .library-heading{margin:42px auto 36px}
+:where(.library,.notes,.album,.lost) .library-heading>div{align-items:baseline;gap:18px}
+:where(.library,.notes,.album,.lost) .library-heading .field{width:325px}
+:where(.library,.notes,.album,.lost) #total,:where(.library,.notes,.album,.lost) #crumb small,:where(.library,.notes,.album,.lost) .drawer small,:where(.library,.notes,.album,.lost) .gallery-item small{font:14px var(--font-body);color:#757366}
+:where(.library,.notes,.album,.lost) #folders{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+:where(.library,.notes,.album,.lost) .drawer{min-height:130px;display:flex;gap:22px;align-items:center;justify-content:center;background:#eeeee6;border-radius:9px;box-shadow:inset 0 0 0 1px #38260c09;transition:.24s;--tint:#b78e58;--paper:#efdcb3;--shadow:#ddbc80}
+:where(.library,.notes,.album,.lost) .drawer[aria-current],:where(.library,.notes,.album,.lost) .drawer:hover{box-shadow:inset 0 0 0 1px #ad7057,0 6px 18px #664c2010;transform:translateY(-2px)}
+:where(.library,.notes,.album,.lost) .drawer h2{font-size:20px;margin-bottom:4px;letter-spacing:.015em}
+:where(.library,.notes,.album,.lost) .drawer.doc{background:#efede5;--tint:#566d62;--paper:#b3c4b4;--shadow:#8aa296}
+:where(.library,.notes,.album,.lost) .drawer.movie{background:#efebe6;--tint:#a36e5b;--paper:#e3b09a;--shadow:#c19079}
+:where(.library,.notes,.album,.lost) .drawer.box{background:#eceeeb;--tint:#576b7a;--paper:#bbc9d0;--shadow:#8e9faa}
+:where(.library,.notes,.album,.lost) .folder-graphic{width:88px;height:68px;position:relative;filter:drop-shadow(1px 5px 4px #281c0f20);isolation:isolate}
+:where(.library,.notes,.album,.lost) .cover,:where(.library,.notes,.album,.lost) .front{position:absolute;inset:4px 2px 0;border-radius:5px;background:var(--tint)}
+:where(.library,.notes,.album,.lost) .cover:before{content:"";position:absolute;top:-6px;width:46%;height:13px;background:inherit;border-radius:5px 9px 0 0;transform:skew(14deg);left:1px}
+:where(.library,.notes,.album,.lost) .sheets>*{position:absolute;top:1px;left:9px;width:72px;height:50px;background:repeating-linear-gradient(#fff 0 4px,#dcdad3 4px 5px);border:5px solid #fff;border-radius:2px;box-shadow:1px 0 4px #33271740;transition:transform .3s}
+:where(.library,.notes,.album,.lost) .sheets b:first-child{transform:rotate(-8deg)}
+:where(.library,.notes,.album,.lost) .sheets b:last-child{transform:rotate(6deg)}
+:where(.library,.notes,.album,.lost) .sheets img{width:43px;height:62px;object-fit:cover;object-position:top;left:23px;border-width:2px;top:-14px;transform:translateY(-3px)}
+:where(.library,.notes,.album,.lost) .sheets img:first-child{transform:translate(-15px,5px) rotate(-14deg)}
+:where(.library,.notes,.album,.lost) .sheets img:last-child{transform:translate(17px,5px) rotate(13deg)}
+:where(.library,.notes,.album,.lost) .drawer:hover .sheets>*{translate:0 -6px}
+:where(.library,.notes,.album,.lost) .front{inset:21px 0 0;background:linear-gradient(160deg,var(--paper),var(--shadow));border-top:1px solid #ffffffaa;box-shadow:inset 0 -1px 1px #6c493031,0 -2px 4px #4a41331b;transform:perspective(200px) rotateX(-12deg);display:grid;place-items:center;color:#28211296}
+:where(.library,.notes,.album,.lost) .front em{font:18px var(--brush);letter-spacing:.12em}
+:where(.library,.notes,.album,.lost) .front .icon{width:23px;stroke-width:1.35}
+:where(.library,.notes,.album,.lost) .inventory{margin:50px 0 90px}
+:where(.library,.notes,.album,.lost) .directory{margin:0 0 20px;gap:18px}
+:where(.library,.notes,.album,.lost) #crumb{font:23px var(--song);gap:12px}
+:where(.library,.notes,.album,.lost) #crumb a{color:#787461;font-size:17px}
+:where(.library,.notes,.album,.lost) #crumb small{padding-top:4px}
+:where(.library,.notes,.album,.lost) .directory .icon,:where(.library,.notes,.album,.lost) .file-row .icon,:where(.library,.notes,.album,.lost) .bar .icon,:where(.library,.notes,.album,.lost) .folio-head .icon,:where(.library,.notes,.album,.lost) .edhead .icon,:where(.library,.notes,.album,.lost) .leaf-actions .icon,:where(.library,.notes,.album,.lost) .way nav .icon{width:17px;height:17px}
+:where(.library,.notes,.album,.lost) .row-tools,:where(.library,.notes,.album,.lost) select,:where(.library,.notes,.album,.lost) .file-row{font-size:14px}
+:where(.library,.notes,.album,.lost) #sort{border-left:1px solid var(--line);padding:0 6px 0 20px;color:#5d5e53}
+:where(.library,.notes,.album,.lost) .file-row{display:grid;grid-template-columns:minmax(0,1fr) 13% 14% 73px;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid var(--line);padding:8px 20px}
+:where(.library,.notes,.album,.lost) .file-row:not(.labels):hover{background:#f2f1ec}
+:where(.library,.notes,.album,.lost) .file-row>span,:where(.library,.notes,.album,.lost) .labels{color:#716f65;font-size:13px;font-variant-numeric:tabular-nums}
+:where(.library,.notes,.album,.lost) .labels{min-height:43px;background:#ecebe3;border:0;border-radius:5px}
+:where(.library,.notes,.album,.lost) .filename{font-size:15px;gap:14px}
+:where(.library,.notes,.album,.lost) .filename span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:where(.library,.notes,.album,.lost) .filename .icon{color:var(--jade);width:21px;height:21px}
+:where(.library,.notes,.album,.lost) .filename.movie .icon{color:var(--red)}
+:where(.library,.notes,.album,.lost) .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 22px}
+:where(.library,.notes,.album,.lost) .gallery-item{text-align:center;font:18px var(--song)}
+:where(.library,.notes,.album,.lost) .gallery-item img{width:100%;height:212px;object-fit:contain;background:white;margin-bottom:12px;transition:.2s;box-shadow:0 5px 18px #2a1c0910}
+:where(.library,.notes,.album,.lost) .gallery-item:hover img{transform:translateY(-3px)}
+:where(.library,.notes,.album,.lost) .gallery-item small{display:block;font-size:13px;margin-top:4px}
+:where(.library,.notes,.album,.lost) #pagination{display:flex;align-items:center;justify-content:center;gap:30px;padding:32px}
+:where(.library,.notes,.album,.lost) .empty{padding-block:68px;text-align:center;color:#706e5d}
+
+.album{--bookW:min(1080px,82vw,calc((100dvh - 180px)*1.85));background:#eae6d9;position:relative;isolation:isolate}
+.album:before,.lost:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.24;background:url("../shuihu/river.svg") center bottom/100% 83% no-repeat;mix-blend-mode:multiply}
+.album:after,.lost:after,.notes:after{content:"";position:absolute;inset:0;opacity:.13;z-index:-1;pointer-events:none;background:url(grain.svg);mix-blend-mode:multiply}
+:where(.library,.notes,.album,.lost) .folio-head{width:min(1270px,93%);margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:78px;border-bottom:1px solid #4c422833}
+:where(.library,.notes,.album,.lost) .folio-head>a{justify-self:start}
+:where(.library,.notes,.album,.lost) .folio-title,:where(.library,.notes,.album,.lost) .folio-title button{font:25px var(--song);letter-spacing:.15em}
+:where(.library,.notes,.album,.lost) .folio-head .row-tools{justify-self:end}
+:where(.library,.notes,.album,.lost) .folio-head>a,:where(.library,.notes,.album,.lost) .folio-head .row-tools{color:#474639;font-size:15px}
+:where(.library,.notes,.album,.lost) .reader{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;padding:34px 0 20px}
+:where(.library,.notes,.album,.lost) #surface{position:relative;width:var(--bookW);min-width:830px;aspect-ratio:1.85;container-type:inline-size}
+:where(.library,.notes,.album,.lost) .turn{position:absolute;top:calc(50% - 23px);display:grid;place-items:center;width:46px;height:46px;border-radius:100%;border:1px solid #83785a88;color:#615a45;background:#fbf9ec91;transition:.25s}
+:where(.library,.notes,.album,.lost) .turn:hover{color:var(--red);background:#fcf8ee;transform:scale(1.06)}
+:where(.library,.notes,.album,.lost) .prev{left:-7.6%}
+:where(.library,.notes,.album,.lost) .next{right:-7.6%}
+:where(.library,.notes,.album,.lost) .binding,:where(.library,.notes,.album,.lost) .leaves,:where(.library,.notes,.album,.lost) #pages{position:absolute;inset:0}
+:where(.library,.notes,.album,.lost) .binding{background:linear-gradient(90deg,#31453c,#526455 1%,#405349 48%,#1e302b 50%,#405349 52%,#374c42 99%,#283931);border-radius:7px 6px 7px 7px;box-shadow:0 2px 2px #1a241c,0 6px 9px #342b2155,0 23px 40px -15px #3f331f72}
+:where(.library,.notes,.album,.lost) .leaves{inset:6px 10px 13px;background:#dacdad;border-radius:4px;box-shadow:0 1px #b1a386,0 2px #f8efd8,0 3px #beae90,0 5px #e0d3b6,0 6px #998568,4px 3px #c0b497,-4px 3px #c0b497;perspective:2400px}
+:where(.library,.notes,.album,.lost) #pages{isolation:isolate}
+:where(.library,.notes,.album,.lost) .leaf{position:absolute;top:0;bottom:0;width:50%;background-color:#fcf8ec;background-image:url(grain.svg);background-blend-mode:soft-light}
+:where(.library,.notes,.album,.lost) .leaf.left{left:0;border-radius:3px 8px 1px 4px}
+:where(.library,.notes,.album,.lost) .leaf.right{right:0;border-radius:8px 3px 4px 1px}
+:where(.library,.notes,.album,.lost) .leaf:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#4a331112,transparent 2%,transparent 78%,#73511e06 87%,#5138250f 95%,#59412333 99%,#443b275c)}
+:where(.library,.notes,.album,.lost) .leaf.right:after{transform:scaleX(-1)}
+:where(.library,.notes,.album,.lost) .plate{padding:3.1cqw 4.1cqw 4.4cqw;display:flex;align-items:center;justify-content:center;flex-direction:column}
+:where(.library,.notes,.album,.lost) .plate:before{content:"";position:absolute;inset:2.25cqw 3.1cqw 3.8cqw 2.4cqw;border:1px solid #a390685e;outline:1px solid #ad966a44;outline-offset:4px;pointer-events:none}
+:where(.library,.notes,.album,.lost) .painting{width:100%;height:100%;display:flex;position:relative;cursor:zoom-in}
+:where(.library,.notes,.album,.lost) .painting img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+:where(.library,.notes,.album,.lost) .painting{mix-blend-mode:multiply}
+:where(.library,.notes,.album,.lost) .painting .icon{position:absolute;bottom:.4cqw;right:.4cqw;color:#685e47;width:18px}
+:where(.library,.notes,.album,.lost) .painting:hover .icon{color:var(--red)}
+:where(.library,.notes,.album,.lost) .fineprint,:where(.library,.notes,.album,.lost) .duo select{position:absolute;bottom:1.05cqw;color:#7a6951;font:1.24cqw var(--song);letter-spacing:.14em}
+:where(.library,.notes,.album,.lost) .fineprint{display:flex;justify-content:space-between;inset-inline:2.4cqw 3.1cqw}
+:where(.library,.notes,.album,.lost) .textpage{display:flex;flex-direction:column;padding:4.2cqw 4.8cqw 2.8cqw 5cqw}
+:where(.library,.notes,.album,.lost) .textpage:before{content:"";position:absolute;top:-6px;right:4.6cqw;background:linear-gradient(90deg,#932e22,#b73f2f 60%,#912d21);width:2.2cqw;height:5.8cqw;clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);box-shadow:inset 0 5px 8px #511b133d}
+:where(.library,.notes,.album,.lost) .chapter{display:flex;align-items:center;gap:1.2cqw;font:1.55cqw var(--song);letter-spacing:.18em;color:#765a39}
+:where(.library,.notes,.album,.lost) .chapter:before{content:"";width:3cqw;height:1px;background:#a48a5f}
+:where(.library,.notes,.album,.lost) .person{display:flex;align-items:center;gap:1.4cqw;margin:1.65cqw 0 2.15cqw}
+:where(.library,.notes,.album,.lost) .person h1{font:6.7cqw/1 var(--brush);color:#222822;letter-spacing:.025em}
+:where(.library,.notes,.album,.lost) .stamp,:where(.library,.notes,.album,.lost) .number span{font:1.42cqw/1 var(--kai);color:#ffeed4;border:1px solid #9b3324;background:#a83929;box-shadow:inset 0 0 0 1px #f8dfa8;writing-mode:vertical-rl;padding:.48cqw .33cqw;border-radius:3px;letter-spacing:.08em;transform:rotate(2deg)}
+:where(.library,.notes,.album,.lost) .textpage h2,:where(.library,.notes,.album,.lost) .edhead,:where(.library,.notes,.album,.lost) .leaf-actions{font:1.5cqw/1.55 var(--song);letter-spacing:.12em}
+:where(.library,.notes,.album,.lost) .textpage h2,:where(.library,.notes,.album,.lost) .edhead{color:#866340}
+:where(.library,.notes,.album,.lost) .textpage h2{display:flex;align-items:center;gap:1.3cqw}
+:where(.library,.notes,.album,.lost) .textpage h2:after{content:"";flex:1;height:1px;background:#786c532e}
+:where(.library,.notes,.album,.lost) .transcript{font:1.9cqw/1.85 var(--kai);margin-top:.8cqw;text-align:justify;max-height:18cqw;overflow:auto;scrollbar-width:thin}
+:where(.library,.notes,.album,.lost) .editions{margin-top:auto}
+:where(.library,.notes,.album,.lost) .edhead,:where(.library,.notes,.album,.lost) .leaf-actions{display:flex;align-items:center;justify-content:space-between}
+:where(.library,.notes,.album,.lost) .edhead button{font-size:1.41cqw;letter-spacing:.05em}
+:where(.library,.notes,.album,.lost) .portraits{display:flex;gap:1cqw;margin-top:.8cqw}
+:where(.library,.notes,.album,.lost) .portraits button{background:#f4efdf;padding:.3cqw;border:1px solid #d9d0b9;border-radius:2px}
+:where(.library,.notes,.album,.lost) .portraits button:is([aria-pressed=true],:where(.library,.notes,.album,.lost) :hover){border-color:var(--red);box-shadow:0 0 0 .5px var(--red)}
+:where(.library,.notes,.album,.lost) .portraits img{height:6.3cqw;width:5cqw;object-fit:contain;mix-blend-mode:multiply}
+:where(.library,.notes,.album,.lost) .leaf-actions{border-top:1px solid #cabd9e99;padding-top:1.55cqw;margin-top:1.7cqw;letter-spacing:.02em;color:#70624d}
+:where(.library,.notes,.album,.lost) .leaf-actions a>.icon:last-child{width:13px}
+:where(.library,.notes,.album,.lost) .bar,:where(.library,.notes,.album,.lost) .bar label{display:flex;align-items:center;justify-content:center}
+:where(.library,.notes,.album,.lost) .bar{margin-top:34px;gap:32px;font-size:14px;color:#4f4d3f}
+:where(.library,.notes,.album,.lost) .bar label{gap:15px}
+:where(.library,.notes,.album,.lost) .bar input{width:200px;height:4px;accent-color:var(--red);cursor:pointer}
+:where(.library,.notes,.album,.lost) .bar output{min-width:64px;font:16px Georgia,serif;font-variant-numeric:tabular-nums}
+:where(.library,.notes,.album,.lost) .comparing :is(.turn,:where(.library,.notes,.album,.lost) .bar){visibility:hidden}
+:where(.library,.notes,.album,.lost) .duo select{font:1.5cqw var(--kai);padding-inline:12px}
+:where(.library,.notes,.album,.lost) .duo.right:before{inset-inline:3.1cqw 2.4cqw}
+:where(.library,.notes,.album,.lost) #turner{position:absolute;inset-block:0;width:50%;pointer-events:none;transform-style:preserve-3d;z-index:2}
+:where(.library,.notes,.album,.lost) #turner.from-right{right:0;transform-origin:left}
+:where(.library,.notes,.album,.lost) #turner.from-left{left:0;transform-origin:right}
+:where(.library,.notes,.album,.lost) #turner .leaf{width:100%;backface-visibility:hidden}
+:where(.library,.notes,.album,.lost) #turner .verso{transform:rotateY(180deg)}
+:where(.library,.notes,.album,.lost) .held{z-index:1}
+:where(.library,.notes,.album,.lost) #viewer{width:min(1140px,94vw);height:94vh;max-height:95vh;padding:0;background:#fcf9f1}
+:where(.library,.notes,.album,.lost) .zoomhead{height:56px;display:flex;align-items:center;padding-inline:24px}
+:where(.library,.notes,.album,.lost) #pan{height:calc(100% - 56px);overflow:auto;cursor:grab;user-select:none;touch-action:none}
+:where(.library,.notes,.album,.lost) #pan:active{cursor:grabbing}
+:where(.library,.notes,.album,.lost) #full{max-width:none;object-fit:contain;height:revert;mix-blend-mode:multiply}
+
+.notes,.lost{position:relative;isolation:isolate}
+:where(.library,.notes,.album,.lost) .journal{display:grid;grid-template-columns:240px 1fr;gap:58px;margin-top:50px;padding-bottom:160px;position:relative}
+:where(.library,.notes,.album,.lost) .journal aside{position:sticky;align-self:start;top:42px;padding-left:24px}
+:where(.library,.notes,.album,.lost) .journal h1{font:54px var(--brush);letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+:where(.library,.notes,.album,.lost) .journal h1:after{content:"手记";font:15px var(--kai);letter-spacing:.1em;writing-mode:vertical-rl;color:var(--red);border:1px solid;padding:3px 1px;border-radius:4px;transform:rotate(3deg)}
+:where(.library,.notes,.album,.lost) #months{margin-top:42px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;font:17px var(--song);color:#68665a}
+:where(.library,.notes,.album,.lost) #months strong{font:18px var(--song);color:#303833;letter-spacing:.15em}
+:where(.library,.notes,.album,.lost) #months a{display:flex;gap:12px;align-items:center;padding:4px 0}
+:where(.library,.notes,.album,.lost) #months a:before{content:"";width:16px;height:1px;background:var(--line)}
+:where(.library,.notes,.album,.lost) #months a[aria-current]{color:var(--red)}
+:where(.library,.notes,.album,.lost) #months a[aria-current]:before{background:var(--red)}
+.notes:before{content:"";position:fixed;left:0;bottom:0;width:45%;height:56%;background:url("../shuihu/river.svg") left bottom/195% 100% no-repeat;opacity:.29;mask-image:linear-gradient(90deg,black,transparent 84%);pointer-events:none;z-index:-1}
+:where(.library,.notes,.album,.lost) .stream{max-width:732px}
+:where(.library,.notes,.album,.lost) .stream section{border-left:1px solid #d8d4c9;scroll-margin-top:42px}
+:where(.library,.notes,.album,.lost) .stream h2{display:flex;align-items:center;gap:24px;font:29px var(--song);padding:0 0 16px;letter-spacing:.12em}
+:where(.library,.notes,.album,.lost) .stream h2:before{content:"";width:9px;height:9px;background:var(--red);outline:1px solid #a9362770;outline-offset:3px;transform:rotate(45deg);margin-left:-5px;box-shadow:0 0 0 8px var(--ivory)}
+:where(.library,.notes,.album,.lost) .stream article{display:flex;gap:10px;position:relative;margin-left:28px;padding:22px 0;font:18px/1.95 var(--song);color:#383b35}
+:where(.library,.notes,.album,.lost) .stream article+article{border-top:1px solid #e3e1d7}
+:where(.library,.notes,.album,.lost) .stream article:last-child{padding-bottom:60px}
+:where(.library,.notes,.album,.lost) .stream article:before{content:"";position:absolute;top:35px;left:-33px;background:var(--ivory);border-radius:50%;border:1px solid #847966;width:9px;height:9px}
+:where(.library,.notes,.album,.lost) .stream time{font:16px/35px var(--song);flex:0 0 77px;color:#746f5c}
+:where(.library,.notes,.album,.lost) .stream blockquote{font:23px/1.85 var(--kai);margin:0}
+:where(.library,.notes,.album,.lost) .stream cite{display:block;font:15px/2 var(--song);margin-top:9px;color:#746f5c}
+.lost{background:#f7f4e9}
+.lost:before{display:none}
+:where(.library,.notes,.album,.lost) .marsh{display:grid;place-items:center;position:relative;min-height:650px;isolation:isolate;overflow:hidden}
+:where(.library,.notes,.album,.lost) .water,:where(.library,.notes,.album,.lost) .sun,:where(.library,.notes,.album,.lost) .ferryman{position:absolute;pointer-events:none;z-index:-1}
+:where(.library,.notes,.album,.lost) .water{inset:0;background:url("../shuihu/river.svg") center bottom/100% 100% no-repeat;opacity:.74;filter:saturate(.62)}
+:where(.library,.notes,.album,.lost) .sun{top:21%;left:27%;width:clamp(75px,7vw,120px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#bb4736,#c9604399);mix-blend-mode:multiply;opacity:.88}
+:where(.library,.notes,.album,.lost) .way{text-align:center;align-self:center;transform:translateY(-11%)}
+:where(.library,.notes,.album,.lost) .number{font:italic clamp(128px,12vw,215px)/1 Georgia,serif;color:#253c35;letter-spacing:-.045em;display:flex;align-items:flex-start;justify-content:center;position:relative}
+:where(.library,.notes,.album,.lost) .number span{position:absolute;left:103%;top:12%;font:18px/1 var(--kai);letter-spacing:.09em;padding:6px 3px}
+:where(.library,.notes,.album,.lost) .way h1{font:clamp(37px,3.4vw,58px)/1.28 var(--brush);letter-spacing:.15em;margin:22px -5px 8px 0}
+:where(.library,.notes,.album,.lost) .way p{font:17px/1.7 var(--song);color:#5d5b52}
+:where(.library,.notes,.album,.lost) .way nav{display:flex;justify-content:center;align-items:center;gap:40px;margin-top:32px;font:17px var(--song)}
+:where(.library,.notes,.album,.lost) .way .home-link{background:var(--red);padding:13px 22px;border-radius:4px;color:#fff}
+:where(.library,.notes,.album,.lost) .way .home-link:hover{background:#862d21}
+:where(.library,.notes,.album,.lost) .ferryman{width:150px;height:68px;bottom:14%;left:calc(50% - 78px);background:url(ferry.svg) center/contain no-repeat;animation:ferry-drift 10s ease-in-out infinite alternate}
+@keyframes ferry-drift{to{transform:translateX(24px) translateY(3px) rotate(.8deg)}}
+@media(max-width:1130px){
+:where(.library,.notes,.album,.lost) .drawer{gap:14px}
+:where(.library,.notes,.album,.lost) .drawer h2{font-size:18px}
+:where(.library,.notes,.album,.lost) .folder-graphic{scale:.85}
+:where(.library,.notes,.album,.lost) #surface{width:86vw;min-width:0}
+:where(.library,.notes,.album,.lost) .turn{scale:.85}
+:where(.library,.notes,.album,.lost) .gallery{grid-template-columns:repeat(4,1fr)}
+:where(.library,.notes,.album,.lost) .journal{grid-template-columns:180px 1fr}
+}
+@media(max-width:960px){
+:where(.library,.notes,.album,.lost) #folders{grid-template-columns:1fr 1fr}
+:where(.library,.notes,.album,.lost) #compact{display:block}
+:where(.library,.notes,.album,.lost) .site-nav:not(.is-open){display:none}
+:where(.library,.notes,.album,.lost) .site-nav.is-open{display:flex;position:absolute;right:24px;top:72px;flex-direction:column;padding:15px;background:white;box-shadow:0 10px 20px #0002}
+}
+@media(max-width:800px){
+:where(.library,.notes,.album,.lost) .site-header{gap:10px}
+:where(.library,.notes,.album,.lost) .library-heading{flex-wrap:wrap;gap:22px}
+:where(.library,.notes,.album,.lost) .drawer{flex-direction:column;gap:4px;text-align:center;padding:16px 0}
+:where(.library,.notes,.album,.lost) #total,:where(.library,.notes,.album,.lost) .labels,:where(.library,.notes,.album,.lost) .file-row>span,:where(.library,.notes,.album,.lost) .directory select,:where(.library,.notes,.album,.lost) .turn,:where(.library,.notes,.album,.lost) .folio-title:not(:has(button)){display:none}
+:where(.library,.notes,.album,.lost) #crumb{font-size:18px}
+:where(.library,.notes,.album,.lost) .row-tools{gap:12px}
+:where(.library,.notes,.album,.lost) .file-row,:where(.library,.notes,.album,.lost) .journal{grid-template-columns:1fr auto;padding-inline:0}
+:where(.library,.notes,.album,.lost) .filename{min-width:0}
+:where(.library,.notes,.album,.lost) .field{width:100%}
+:where(.library,.notes,.album,.lost) .journal{display:block;padding-inline:20px;margin-top:24px}
+:where(.library,.notes,.album,.lost) .journal aside{position:static;padding:0}
+:where(.library,.notes,.album,.lost) .journal h1{font-size:36px}
+:where(.library,.notes,.album,.lost) #months{flex-direction:row;align-items:center;margin:20px 0 26px}
+:where(.library,.notes,.album,.lost) .stream{padding-left:8px}
+:where(.library,.notes,.album,.lost) .stream article{display:block}
+:where(.library,.notes,.album,.lost) .gallery,:where(.library,.notes,.album,.lost) .hitgrid{grid-template-columns:1fr 1fr}
+:where(.library,.notes,.album,.lost) .folio-head{display:flex;justify-content:space-between}
+:where(.library,.notes,.album,.lost) .folio-title button{font-size:15px}
+:where(.library,.notes,.album,.lost) .reader{padding-top:12px}
+:where(.library,.notes,.album,.lost) #surface{width:min(94vw,508px);aspect-ratio:auto}
+:where(.library,.notes,.album,.lost) .binding,:where(.library,.notes,.album,.lost) .leaves,:where(.library,.notes,.album,.lost) #pages,:where(.library,.notes,.album,.lost) .leaf{position:relative;inset:auto;width:100%}
+:where(.library,.notes,.album,.lost) .binding{padding:6px}
+:where(.library,.notes,.album,.lost) .plate{height:115cqw;padding:6cqw 8cqw 10cqw}
+:where(.library,.notes,.album,.lost) .plate:before,:where(.library,.notes,.album,.lost) .duo.right:before{inset:4cqw 4cqw 9cqw}
+:where(.library,.notes,.album,.lost) .textpage{padding:7cqw}
+:where(.library,.notes,.album,.lost) .person h1{font-size:12cqw}
+:where(.library,.notes,.album,.lost) .textpage:before{display:none}
+:where(.library,.notes,.album,.lost) .chapter,:where(.library,.notes,.album,.lost) .edhead,:where(.library,.notes,.album,.lost) .leaf-actions,:where(.library,.notes,.album,.lost) .duo select,:where(.library,.notes,.album,.lost) .edhead button,:where(.library,.notes,.album,.lost) .textpage h2,:where(.library,.notes,.album,.lost) .stamp,:where(.library,.notes,.album,.lost) .fineprint{font-size:4cqw}
+:where(.library,.notes,.album,.lost) .transcript{font-size:4.5cqw;max-height:none;margin-bottom:4cqw}
+:where(.library,.notes,.album,.lost) .portraits img{width:15cqw;height:19cqw}
+:where(.library,.notes,.album,.lost) .leaf-actions{padding-block:3cqw}
+:where(.library,.notes,.album,.lost) .bar{gap:10px}
+:where(.library,.notes,.album,.lost) .bar input{width:24vw}
+:where(.library,.notes,.album,.lost) .number span{left:95%}
+:where(.library,.notes,.album,.lost) .sun{top:11%;left:7%;width:54px}
+:where(.library,.notes,.album,.lost) .way nav{gap:24px}
+}
+
+@media(min-width:801px){
+:where(.library,.notes,.album,.lost) .reader{padding-block:24px 12px}
+:where(.library,.notes,.album,.lost) .person.groupname h1{font-size:5.35cqw}
+:where(.library,.notes,.album,.lost) .medium .transcript{font-size:1.78cqw;line-height:1.72}
+:where(.library,.notes,.album,.lost) .long .transcript{font-size:1.59cqw;line-height:1.64;max-height:23cqw}
+:where(.library,.notes,.album,.lost) .long .person{margin:1cqw 0}
+:where(.library,.notes,.album,.lost) .long .person h1{font-size:5.3cqw}
+:where(.library,.notes,.album,.lost) .long .chapter,:where(.library,.notes,.album,.lost) .chapter:has(span){letter-spacing:.06em}
+:where(.library,.notes,.album,.lost) .long .portraits img{height:5.6cqw;width:4.6cqw}
+:where(.library,.notes,.album,.lost) .long .edhead{margin-top:0}
+:where(.library,.notes,.album,.lost) .long .leaf-actions{margin-top:1cqw;padding-top:1.2cqw}
+:where(.library,.notes,.album,.lost) .sun{top:10%;left:30%;width:clamp(68px,6.6vw,106px)}
+:where(.library,.notes,.album,.lost) .number{letter-spacing:.01em}
+:where(.library,.notes,.album,.lost) .number span{left:105%}
+}
+:where(.library,.notes,.album,.lost) #full{max-height:none}
+
+.page.library,.page.notes{padding-top:0}
+.library .row-tools [hidden]{display:none}
+@media(max-width:700px){.library .directory{flex-wrap:wrap;gap:14px}
+:where(.library,.notes,.album,.lost) .library .row-tools{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.lost .ferryman{animation:none}}
+
+.page.notes:after{position:fixed}
+
+.album .folio-settings {
+  display:flex;
+  gap:18px;
+  padding-right:22px;
+  border-right:1px solid #67583640;
+}
+.album .folio-settings button { min-height:30px; font-size:14px; white-space:nowrap }
+.album .folio-settings button::after {
+  content:"";
+  width:30px;
+  height:17px;
+  border-radius:10px;
+  background:radial-gradient(circle at 8.5px 50%,#fffbed 5.5px,transparent 6px) #888679;
+  box-shadow:inset 0 1px 3px #362b202b;
+}
+.album .folio-settings [aria-checked="true"]::after {
+  background:radial-gradient(circle at 21.5px 50%,#fffbed 5.5px,transparent 6px) var(--red);
+}
+.album .folio-settings button:focus-visible { outline:2px solid var(--red); outline-offset:3px }
+.album .folio-head .row-tools { gap:19px }
+.album #turner .leaf { -webkit-backface-visibility:hidden }
+.album .leaves:has(#turner:not(:empty)) #pages { pointer-events:none }
+@media(max-width:1090px){
+  .album .folio-head { grid-template-columns:auto 1fr auto }
+  .album .folio-title { text-align:center; font-size:21px }
+  .album .folio-title button { margin:auto; font-size:18px }
+  .album .folio-head .row-tools,.album .folio-settings { gap:12px }
+  .album .folio-settings { padding-right:12px }
+}
+@media(max-width:800px) {
+  .album .folio-head { flex-wrap:wrap; padding-block:8px }
+  .album .folio-title { order:2 }
+  .album .folio-head .row-tools { margin-left:auto }
+}
+@media(max-width:580px) {
+  .album .folio-head .row-tools { order:3; width:100%; justify-content:space-between; gap:6px }
+  .album .folio-head .row-tools button { gap:5px; font-size:14px }
+  .album .folio-settings { gap:10px; padding-right:9px }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'sha256-RIOHS3/fGTXYFaTTsOOBeuYS3XxUevienz/Zvk6hcxs=' 'sha256-ox19Dk7N5nTMtQh644d5eYY7zoFLyFrg4m83L6kluks='; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none';">
+  <style id="blog-frame-gate">html{background:#f8f7f3}body,dialog{display:none!important}</style>
+  <script src="../assets/frame-guard.js?v=20261130-1"></script>
+  <noscript><style>html::before{content:"请启用 JavaScript 后打开此页面。";display:block;padding:24px;color:#292a26;font:16px sans-serif}</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>水浒人物画册 · 万不言的博客</title>
+  <link rel="icon" href="../assets/favicon.svg?v=ec160e88" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css?v=20261214-1">
+  <link rel="stylesheet" href="../assets/reading.css?v=20261203-base64">
+  <link rel="stylesheet" href="../assets/ink.css?v=20261218-flip">
+  <link id="home-type-style" rel="stylesheet" href="../assets/home-type.css?v=20261209-1">
+  <script src="../assets/artworks.js?v=20261218-ink" defer></script>
+  <script src="../assets/artwork-relations.js?v=20261218-ink" defer></script>
+  <script src="people.js?v=20261218-ink" defer></script>
+  <script src="../assets/plates.js?v=20261218-ink" defer></script>
+  <script src="album.js?v=20261218-flip" defer></script>
+</head>
+<body class="album">
+<header class="folio-head">
+  <a href="../index.html#resources?folder=art"><i data-i="back"></i>资料仓库</a>
+  <div class="folio-title">水浒人物画册</div>
+  <div class="row-tools">
+    <div class="folio-settings" role="group" aria-label="翻页设置">
+      <button id="album-motion" type="button" role="switch" aria-checked="true" aria-label="翻页动画">动画</button>
+      <button id="album-sound" type="button" role="switch" aria-checked="false" aria-label="翻页音效">音效</button>
+    </div>
+    <button id="catalog"><i data-i="grid"></i>图目</button>
+    <button id="find" aria-label="检索人物或章回"><i data-i="search"></i>检索</button>
+  </div>
+</header>
+<main class="reader">
+<div id="surface">
+<button class="turn prev" data-move="-1" aria-label="上一幅"><i data-i="left"></i></button>
+<div class="binding"><div class="leaves"><div id="pages"></div><div id="turner"></div></div></div>
+<button class="turn next" data-move="1" aria-label="下一幅"><i data-i="right"></i></button></div>
+<footer class="bar"><button data-move="-1"><i data-i="left"></i>上一幅</button><label><input type="range" id="range" min="1" max="181" aria-label="画幅"><output id="progress"></output></label><button data-move="1">下一幅<i data-i="right"></i></button></footer>
+</main>
+<dialog id="viewer" aria-label="原画与题字"><div class="zoomhead"><span id="zname"></span><div class="row-tools"><button data-scale="-1" aria-label="缩小"><i data-i="minus"></i></button><button id="reset">100%</button><button data-scale="1" aria-label="放大"><i data-i="plus"></i></button><button data-close aria-label="关闭"><i data-i="close"></i></button></div></div><div id="pan"><img draggable="false" id="full"></div></dialog>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3d71096053374a75a61493e55ebfed2f"}'></script>
+</body></html>

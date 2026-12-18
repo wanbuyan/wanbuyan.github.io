@@ -54,5 +54,6 @@
   }));
   by("site-search-more").addEventListener("click", () => { limit += 12; render(); });
   addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !e.altKey && !e.isComposing) { e.preventDefault(); open(); } });
+  if (location.hash === "#home?search=1") open();
   if (/Mac|iPhone|iPad/.test(navigator.platform)) by("open-site-search").querySelector("kbd").textContent = "⌘ K";
 })();
