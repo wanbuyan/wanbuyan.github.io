@@ -1,5 +1,14 @@
 window.BLOG_POSTS = [
   {
+    "id": "sentinel-logbook",
+    "title": "新项目已发布到 GitHub",
+    "date": "2026-12-18",
+    "category": "动态",
+    "tags": [],
+    "excerpt": "哨兵 · Sentinel Logbook",
+    "content": "新项目「[哨兵](https://github.com/wanbuyan/sentinel-logbook)」已发布到 GitHub。"
+  },
+  {
     "id": "w1r3s-walkthrough",
     "title": "W1R3S靶场——万不言",
     "date": "2026-12-08",
