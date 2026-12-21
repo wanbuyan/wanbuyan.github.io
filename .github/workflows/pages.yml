@@ -1,0 +1,121 @@
+name: Publish verified site
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate files and stage a clean site
+        shell: bash
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const sha256 = data => crypto.createHash('sha256').update(data).digest('hex');
+
+          // Pin each approved download to both its relative path and its exact bytes.
+          const approvedArchives = new Set([
+            'd0f632c3d4bf2f78a3af804564c830aabb8dcc6fabab22c355194a0cfd0e8cdf'
+          ]);
+          const publicType = /\.(?:html?|css|js|mjs|json|xml|webmanifest|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|mp[34]|ogg|wav|webm|vtt|txt|pdf|docx?|xlsx?|pptx?|csv|md|epub)$/i;
+
+          function validatePath(name) {
+            if (name === '.nojekyll' || name === 'CNAME') return;
+            if (name.split('/').some(p => !p || p.startsWith('.') || /[\\\x00-\x1f]|~\$/.test(p) ||
+                /^(?:node_modules|__pycache__|thumbs\.db|desktop\.ini|AGENTS\.md|README\.md)$/i.test(p) ||
+                /\.(?:sql|sqlite3?|db|bak|old|log|tmp|test|spec|pem|key|pfx|p12|crt|dump)(?:\.|$)/i.test(p))) {
+              throw Error('Blocked Pages path: ' + JSON.stringify(name));
+            }
+          }
+          function validateFile(name, bytes) {
+            validatePath(name);
+            if (name === '.nojekyll' || name === 'CNAME') return;
+            if (/\.zip$/i.test(name) && approvedArchives.has(sha256(name + '\n' + sha256(bytes)))) return;
+            if (!publicType.test(name) || /\.(?:zip|rar|7z|tar|gz|tgz|bz2|xz|zst|backup)\./i.test(name) ||
+                /^(?:posts\/editor\.|.*\/(?:screenshots?|previews?)\/)/i.test(name)) {
+              throw Error('Blocked Pages file: ' + JSON.stringify(name));
+            }
+            if (/\.(?:html?|css|m?js|json|xml|svg|txt|md|csv)$/i.test(name) &&
+                /-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----/.test(bytes.toString('utf8'))) {
+              throw Error('Private key in Pages file: ' + JSON.stringify(name));
+            }
+          }
+
+          function inspect(root, checkout = false) {
+            const manifest = new Map();
+            function visit(dir, prefix) {
+              for (const item of fs.readdirSync(dir, {withFileTypes:true})) {
+                const name = prefix + item.name;
+                if (checkout && ['.git','.github','.gitattributes'].includes(name)) continue;
+                validatePath(name);
+                const file = path.join(dir, item.name);
+                if (item.isSymbolicLink()) throw Error('Pages forbids links');
+                if (item.isDirectory()) { visit(file, name + '/'); continue; }
+                if (!item.isFile()) throw Error('Unexpected file type');
+                const data = fs.readFileSync(file);
+                validateFile(name, data);
+                manifest.set(name, sha256(data));
+              }
+            }
+            visit(root, '');
+            for (const required of ['index.html', '404.html', '.nojekyll', 'CNAME']) {
+              if (!manifest.has(required)) throw Error('Missing ' + required);
+            }
+            return manifest;
+          }
+
+          function prepare(root, target) {
+            const input = inspect(root, true);
+            fs.mkdirSync(target);
+            for (const file of input.keys()) {
+              const out = path.join(target, file);
+              fs.mkdirSync(path.dirname(out), {recursive:true});
+              fs.copyFileSync(path.join(root, file), out, fs.constants.COPYFILE_EXCL);
+            }
+            const output = inspect(target);
+            if (input.size !== output.size || [...input].some(([file, hash]) => output.get(file) !== hash)) {
+              throw Error('Pages files changed during staging');
+            }
+            console.log('Validated ' + output.size + ' Pages files');
+          }
+          prepare(process.cwd(), path.join(process.env.RUNNER_TEMP, 'public-site'));
+          NODE
+      - name: Upload only the validated site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/public-site
+          include-hidden-files: true
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
