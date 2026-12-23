@@ -5,6 +5,13 @@
  * size 单位为字节，可以省略；type 可选 document、code、image、other，默认按后缀分类。
  */
 window.BLOG_RESOURCES = [
+  {
+    "name": "Web基础学习笔记.docx",
+    "path": "Web基础学习笔记.docx",
+    "type": "document",
+    "size": 15453771,
+    "description": "Web 基础学习笔记（Word 文档）"
+  },
 {
   "name": "w1r3s靶场————万不言.docx",
   "path": "w1r3s靶场————万不言.docx",
